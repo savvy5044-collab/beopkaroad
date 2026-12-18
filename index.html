@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>법카로드 · 지역 식당 탐색</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-5rLEvac5Y3i5Ks+Npu3mEt/sG9Wze9XSjTyhoNMSCmk='; base-uri 'none'; form-action 'none'"><style>*{box-sizing:border-box} [hidden]{display:none!important}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>법카로드 · 지역 식당 탐색</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://tile.openstreetmap.org; style-src 'unsafe-inline'; script-src 'sha256-tpBRzbtj4EdZ8XAPmg9gujudlQlyETKrj++fJy8W9ZQ='; base-uri 'none'; form-action 'none'"><style>*{box-sizing:border-box} [hidden]{display:none!important}
 :root{--ink:#193b34;--rust:#bd4222;--line:#dce1d9;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:#faf9f4;letter-spacing:-.03em;word-break:keep-all}
 body,h1,h2,h3,p{margin:0}button,select,input{font:inherit;color:inherit;border:1px solid var(--line);background:white;padding:10px 14px;border-radius:10px;min-width:0}button,a,select{cursor:pointer}button{background:var(--ink);color:white;font-weight:700}button:hover{background:#31665c}a{text-decoration:none;color:inherit}
 header{background:white;border-bottom:1px solid var(--line)}main,.bar{width:min(1140px,92%);margin:auto}.row,.bar,.logo,nav,.search,#intro,.metrics{display:flex;align-items:center;justify-content:space-between}.bar{height:78px}.logo{font-size:25px;font-weight:900;letter-spacing:-1.7px;gap:6px}nav{gap:32px;font-weight:600;color:#61716c}nav a{padding:10px 0}nav .active{color:var(--rust);box-shadow:0 2px var(--rust)}
@@ -24,12 +24,28 @@ header{background:white;border-bottom:1px solid var(--line)}main,.bar{width:min(
 #manage{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0}
 summary{cursor:pointer}
 @media(max-width:750px){#tiers button{font-size:12px;padding:7px}#tiers{gap:4px}}
+.tiles img,.tiles span,.osm{position:absolute}
+.tiles{pointer-events:none}
+.tiles img{width:256px;height:256px}
+.tiles span{transform:translateX(-50%);background:#fff9;padding:2px;font-size:11px}
+.osm{bottom:0;right:0;z-index:4;background:white;color:#184739;font-size:11px;padding:2px 4px}
+#selected{bottom:25px;max-height:40%;overflow:auto;touch-action:pan-y}
+.pin.cluster{border-radius:50%;background:#155345}
+.pin:hover,.pin:focus{z-index:1}
+#map small{font-size:12px;max-width:70%;pointer-events:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+#page .tools a,.tools button{margin:0;padding:10px 14px;background:#e9f4ec;color:#134d3e;border-radius:10px;font-size:14px;font-weight:700}
+#star{color:#a03911;background:#ffeedb}
+#ranking-note{padding:16px;border-radius:14px;background:#e6efe6;margin-bottom:18px;line-height:1.7;font-size:14px}
+.ranknum{display:inline-block;background:var(--ink);color:white;padding:5px 10px;border-radius:20px;margin-right:9px}
+.ranklist .card:nth-child(-n+3) .ranknum{background:var(--rust)}
+@media(max-width:800px){.bar{flex-wrap:wrap;height:auto;padding:10px 0;gap:6px}nav{width:100%;justify-content:space-between;gap:4px;font-size:13px}.bar .logo{width:100%}nav a{padding:5px 0}}
 #unlock{max-width:440px;width:92%;margin:12vh auto;background:white;padding:32px;border:1px solid #dfe5df;border-radius:24px}#unlock>*{margin:10px 0;width:100%}#unlock strong{color:#cf492f}#lock{padding:5px 10px;font-size:13px}</style></head><body><form id="unlock"><strong>법카로드</strong><h1>나의 식당 지도</h1><p>비밀번호를 입력해 개인 기록을 열어보세요.</p><input type="password" id="passphrase" required autocomplete="current-password" aria-label="비밀번호" placeholder="비밀번호"><button>열기</button><p id="message" role="status"></p></form><div id="site" hidden>
-<header><div class="bar"><a class="logo" href="#home"><svg viewBox="0 0 36 36" width="36" aria-hidden="true"><path fill="#db512d" d="M18 35Q3 21 3 15a15 15 0 1 1 30 0Q33 22 18 35"/><path fill="white" d="M9 14h18q-1 9-9 9t-9-9"/><path stroke="white" stroke-width="2" d="m17 12 7-7m-3 7 7-5"/></svg>법카로드</a><nav><a href="#home">식당 찾기</a><a href="#map">지도 탐색</a><a href="#about">데이터 안내</a><button id="lock">잠금</button></nav></div></header>
+<header><div class="bar"><a class="logo" href="#home"><svg viewBox="0 0 36 36" width="36" aria-hidden="true"><path fill="#db512d" d="M18 35Q3 21 3 15a15 15 0 1 1 30 0Q33 22 18 35"/><path fill="white" d="M9 14h18q-1 9-9 9t-9-9"/><path stroke="white" stroke-width="2" d="m17 12 7-7m-3 7 7-5"/></svg>법카로드</a><nav><a href="#home">식당 찾기</a><a id="ranking-tab" hidden href="#ranking">랭킹</a><a href="#map">지도</a><a id="saved-tab" hidden href="#saved">저장</a><a href="#about">데이터 안내</a><button id="lock">잠금</button></nav></div></header>
 <main><div id="notice"></div><section id="intro"><div><small>공공기관 이용 기록으로 찾는 식당</small><h1>오늘의 모임, 어디서 할까요?</h1><p>방문 횟수와 이용 시기, 인당 지출을 한눈에 비교하세요.</p></div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MjAgMzAwIj4KPGRlZnM+CjxwYXR0ZXJuIGlkPSJncmFpbiIgd2lkdGg9IjIzIiBoZWlnaHQ9IjIwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48ZWxsaXBzZSBjeD0iNiIgY3k9IjUiIHJ4PSI2IiByeT0iMyIgZmlsbD0iI2VlZDhhYyIgdHJhbnNmb3JtPSJyb3RhdGUoLTQwIDYgNSkiLz48ZWxsaXBzZSBjeD0iMTciIGN5PSIxNCIgcng9IjYiIHJ5PSIzIiBmaWxsPSIjZjBlMmMzIiB0cmFuc2Zvcm09InJvdGF0ZSgzMCAxNyAxNCkiLz48L3BhdHRlcm4+CjxnIGlkPSJkaXNoIj48Y2lyY2xlIHI9IjUwIiBjeD0iMyIgY3k9IjYiIGZpbGw9IiMxMDNiMzIiLz48Y2lyY2xlIHI9IjQ5IiBmaWxsPSIjZjllZmQ2Ii8+PGNpcmNsZSByPSI0MSIgZmlsbD0iI2U2ZDhiNSIvPjwvZz4KPC9kZWZzPgo8cGF0aCBmaWxsPSIjMjg2MzU1IiBkPSJNMzMgMzAwIDI1MiAwaDE2OHYzMDAiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzQzIDQ1KSI+PHVzZSBocmVmPSIjZGlzaCIvPjxwYXRoIGQ9Ik0tMzIgOCAtMjEtMjIgNy0zMyAyOC0xMiAzNSAxMiA3IDI5LTI0IDIxWiIgZmlsbD0iI2Q2NGQyYyIvPjxwYXRoIHN0cm9rZT0iI2ZhOTc1MCIgc3Ryb2tlLXdpZHRoPSI5IiBmaWxsPSJub25lIiBkPSJtLTIxLTE0IDM0IDE3bS0zNyAxIDMyIDE0bS02LTM4IDIzIDExIi8+PC9nPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOTUgMjYwKSI+PHVzZSBocmVmPSIjZGlzaCIvPjxnIGZpbGw9IiM2Mjk5NGYiIHN0cm9rZT0iIzMyNWQzMyIgc3Ryb2tlLXdpZHRoPSIzIj48ZWxsaXBzZSByeD0iMTMiIHJ5PSIyNyIgdHJhbnNmb3JtPSJyb3RhdGUoMzYpIHRyYW5zbGF0ZSgxNCAtNCkiLz48ZWxsaXBzZSByeD0iMTMiIHJ5PSIyNyIgdHJhbnNmb3JtPSJyb3RhdGUoLTM1KSB0cmFuc2xhdGUoLTEyIC03KSIvPjxlbGxpcHNlIHJ4PSIxMyIgcnk9IjI2IiB0cmFuc2Zvcm09InJvdGF0ZSg3NCkgdHJhbnNsYXRlKDkgNSkiLz48L2c+PC9nPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjIgMTQ2KSI+CjxjaXJjbGUgcj0iMTE3IiBjeD0iNSIgY3k9IjEwIiBmaWxsPSIjMTEzODJmIi8+PGNpcmNsZSByPSIxMTciIGZpbGw9IiNmYWYzZGYiLz48Y2lyY2xlIHI9IjEwNSIgc3Ryb2tlPSIjMjc0YTNhIiBmaWxsPSIjZDRiODg3IiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIHI9Ijk4IiBmaWxsPSIjZmZmNWQ4Ii8+PGNpcmNsZSByPSI5OCIgZmlsbD0idXJsKCNncmFpbikiLz4KPHBhdGggZD0iTS04NCAxMFEtOTUtNDItMzktNzdMLTctMzMtMzkgMTBaIiBmaWxsPSIjNDY3ZTQyIi8+CjxwYXRoIGQ9Im0tNzEtOSA0MC00MW0tMjMtNyAxMSAzN20tMjMtMTUgMjUgMjIiIHN0cm9rZT0iI2E5YzU1ZSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTS0yMS03NyAyNi04OSA3Ni00MyAyOS0xMloiIGZpbGw9IiNjMzRlMjQiLz4KPHBhdGggZD0ibS0xMC03MyA1NiAzMG0tMjctMzIgMzggMjVNLTE1LTYxbDQ0IDMxIiBzdHJva2U9IiNmZjk3NDQiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGZpbGw9IiM5NjQ5MjkiIGQ9Ik0zMi0yMCA4MS0zMSA5MSAzIDY4IDM4IDI3IDIxWiIvPgo8cGF0aCBkPSJNLTcyIDIyIFEtNTMgNzggMiA4NCBMMTIgMzJaIiBmaWxsPSIjZTM4MzI5Ii8+CjxwYXRoIGQ9Ik0tNDMgM1EtNTEtMzItMTgtMzZRNS01MiAyOC0yN1E1Ni0xOCA0MiAxMVE0OSA0NSA4IDQ0US00MCA1Ny00MyAzIiBmaWxsPSIjZmZmZGYzIi8+PGNpcmNsZSByPSIyNSIgZmlsbD0iI2ZmYWQyOCIvPjxwYXRoIGQ9Ik0tMTQtN1EtMTAtMTYgMS0xNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlYWEwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L2c+CjxwYXRoIGQ9Im0zNzEgOTktNjIgMjA1bTgxLTIwMS02OCAyMDUiIHN0cm9rZT0iI2VlYmU3ZiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==" alt=""></section>
 <section id="explore">
-<div id="tiers" hidden><button data-tier="all">전체</button><button data-tier="rank">S·A 추천</button><button data-tier="B">B 추정</button><button data-tier="C">C 미검증</button><button data-tier="closed">폐업 이력</button></div>
-<div class="search"><select id="region" aria-label="지역"></select><input type="search" id="query" placeholder="식당 이름을 검색하세요" aria-label="식당 이름"><button id="filter" aria-expanded="false">☷ 필터</button></div>
+<p id="ranking-note" hidden>원문과 식당 연결 근거가 있는 S·A 등급만 집계합니다. 종합 점수는 기관별 결제일 수, 기관 수, 이용 날짜와 월, 최신성을 반영합니다. 같은 값은 공동 순위입니다.</p><div id="tiers" hidden><button data-tier="all">전체</button><button data-tier="rank">S·A 추천</button><button data-tier="B">B 추정</button><button data-tier="C">C 미검증</button><button data-tier="closed">폐업 이력</button></div>
+<div class="search"><select id="region" aria-label="지역"></select><input type="search" id="query" placeholder="식당명 또는 주소 검색" aria-label="식당 이름"><button id="filter" aria-expanded="false">☷ 필터</button></div>
 <div id="filters" hidden><label>음식 종류<select id="category"></select></label><label>이용 기관<select id="org"></select></label><label>방문 횟수<select id="visits"><option value="0">전체</option><option value="3">3회 이상</option><option value="5">5회 이상</option><option value="10">10회 이상</option></select></label><label>최근 이용<select id="recent"><option value="0">전체</option><option value="30">30일 이내</option><option value="180">6개월 이내</option><option value="365">1년 이내</option></select></label><label>1인당 중앙값<select id="price"><option value="0">전체</option><option value="15000">1만 5천 원 이하</option><option value="30000">3만 원 이하</option><option value="50000">5만 원 이하</option></select></label><label id="billLabel" hidden>건당 결제 중앙값<select id="bill"><option value="0">전체</option><option value="50000">5만 원 이하</option><option value="100000">10만 원 이하</option><option value="200000">20만 원 이하</option></select></label><button id="reset">초기화</button></div>
 <div class="row"><h2 id="count"></h2><select aria-label="정렬" id="sort"><option value="score">추천순</option><option value="visits">방문 많은 순</option><option value="recent_date">최근 이용순</option></select></div>
 <div id="layout"><div id="map" hidden></div><div id="cards"></div></div></section>
@@ -64,6 +80,11 @@ form.onsubmit=async e=>{
   const [nonce,body]=raw.split('.')
   return decode(key,nonce,body)
  }
+ async function persist(changes){
+  const nonce=crypto.getRandomValues(new Uint8Array(12))
+  const body=await crypto.subtle.encrypt({name:'AES-GCM',iv:nonce},key,utf.encode(JSON.stringify(changes)))
+  localStorage.setItem(storage,encode(nonce)+'.'+encode(body))
+ }
  window.personalStore={
   async read(){
    const changes=await notes()
@@ -78,16 +99,23 @@ form.onsubmit=async e=>{
      x.recommendation_eligible=x.operation_status!=='CLOSED'
     }
    }
+   result.favorites=changes.__favorites||[]
    return result
+  },
+  async favorite(id,add){
+   const changes=await notes()
+   const saved=new Set(changes.__favorites||[])
+   if(add)saved.add(id)
+   else saved.delete(id)
+   changes.__favorites=[...saved]
+   await persist(changes)
   },
   async save(change){
    if(!change.evidence.trim()||!['OPEN','CLOSED','UNKNOWN'].includes(change.state)||
      (change.branch_reason.trim()&&change.state!=='OPEN'))throw Error()
    const changes=await notes()
    changes[change.uid]={...change,date:new Date().toISOString().slice(0,10)}
-   const nonce=crypto.getRandomValues(new Uint8Array(12))
-   const body=await crypto.subtle.encrypt({name:'AES-GCM',iv:nonce},key,utf.encode(JSON.stringify(changes)))
-   localStorage.setItem(storage,encode(nonce)+'.'+encode(body))
+   await persist(changes)
   }
  }
  form.remove()
@@ -97,76 +125,159 @@ form.onsubmit=async e=>{
 }
 
 function startApplication(){
+const project = (lon, lat) => [(lon + 180) / 360, (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2];
+const valid = (p) => p.latitude != null && p.longitude != null && Math.abs(p.latitude) < 85 && Math.abs(p.longitude) <= 180;
+const coords = (p) => project(p.longitude, p.latitude);
 class Plot {
     node;
     redraw;
-    x = 127.93;
-    y = 37.34;
-    span = .16;
+    focus = project(127.95, 37.34);
+    zoom = 12;
+    fit = true;
+    scale() { return 256 * 2 ** this.zoom; }
     constructor(node, redraw) {
         this.node = node;
         this.redraw = redraw;
         let start = null;
         node.onpointerdown = e => {
-            if (e.target.closest('button,a'))
+            if (!e.isPrimary || e.target.closest('button,a,#selected'))
                 return;
-            start = [e.clientX, e.clientY, this.x, this.y];
+            start = [e.clientX, e.clientY, ...this.focus];
             node.setPointerCapture(e.pointerId);
         };
         node.onpointerup = e => {
-            if (!start)
+            if (!start || !e.isPrimary)
                 return;
-            this.x = start[2] - (e.clientX - start[0]) * this.span / node.clientWidth;
-            this.y = start[3] + (e.clientY - start[1]) * this.span / node.clientHeight;
+            const dx = e.clientX - start[0], dy = e.clientY - start[1];
+            const [x, y] = start.slice(2);
             start = null;
+            if (Math.hypot(dx, dy) < 4)
+                return;
+            this.fit = false;
+            this.focus = [x - dx / this.scale(), y - dy / this.scale()];
             redraw();
         };
         node.onpointercancel = () => { start = null; };
+        new ResizeObserver(() => { if (node.clientWidth && !node.hidden)
+            redraw(); }).observe(node);
     }
     center(list) {
-        const pts = list.filter(p => p.latitude != null && p.longitude != null);
-        if (!pts.length)
-            return;
-        const xs = pts.map(p => p.longitude), ys = pts.map(p => p.latitude);
-        this.x = (Math.min(...xs) + Math.max(...xs)) / 2;
-        this.y = (Math.min(...ys) + Math.max(...ys)) / 2;
-        this.span = Math.max(.04, Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * 1.45;
+        const pts = list.filter(valid).map(coords);
+        this.fit = true;
+        if (pts.length === 1) {
+            this.focus = pts[0];
+            this.zoom = 17;
+            this.fit = false;
+        }
     }
     draw(all) {
-        const n = this.node;
-        n.innerHTML = '<small>좌표 보기 · 드래그로 이동</small><aside></aside><div id="selected"></div>';
+        const n = this.node, w = n.clientWidth, h = n.clientHeight;
+        const pts = all.filter(valid);
+        if (this.fit && pts.length) {
+            const positions = pts.map(coords);
+            const size = Array.from([w, h], (s, i) => {
+                const values = positions.map(p => p[i]);
+                const lo = Math.min(...values), hi = Math.max(...values);
+                this.focus[i] = (lo + hi) / 2;
+                return (s - 90) / (256 * Math.max(1e-8, hi - lo));
+            });
+            this.zoom = Math.max(3, Math.min(17, Math.floor(Math.log2(Math.min(...size)))));
+        }
+        const scale = this.scale(), x0 = this.focus[0] * scale - w / 2, y0 = this.focus[1] * scale - h / 2;
+        n.innerHTML = '<div class="tiles"></div><small>드래그로 이동 · 숫자는 위치별 식당 수</small><aside></aside><div id="selected"></div><a class="osm" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>';
+        const panel = n.querySelector('#selected');
+        const tiles = n.querySelector('.tiles');
+        const groups = new Map();
+        const visible = all.filter(p => {
+            if (!valid(p))
+                return true;
+            const [u, v] = coords(p), x = u * scale - x0, y = v * scale - y0;
+            if (x < 0 || x > w || y < 0 || y > h)
+                return false;
+            const key = Math.floor(x / 52) + ',' + Math.floor(y / 52);
+            const g = groups.get(key) || { x: 0, y: 0, list: [] };
+            g.x += x;
+            g.y += y;
+            g.list.push(p);
+            groups.set(key, g);
+            return true;
+        });
+        let failed = false;
+        const fallback = () => {
+            if (failed)
+                return;
+            failed = true;
+            n.querySelector('small').textContent = '도로 지도 연결 실패 · 좌표와 주소 표시 중';
+            for (const g of groups.values()) {
+                const road = g.list[0].address?.split('원주시 ')[1]?.split(' ')[0];
+                if (!road)
+                    continue;
+                const label = document.createElement('span');
+                label.textContent = road;
+                label.style.left = g.x / g.list.length + 'px';
+                label.style.top = g.y / g.list.length + 17 + 'px';
+                tiles.append(label);
+            }
+        };
+        if (pts.length) {
+            for (let i = Math.floor(x0 / 256); i * 256 < x0 + w; i++)
+                for (let j = Math.floor(y0 / 256); j * 256 < y0 + h; j++) {
+                    if (i < 0 || j < 0 || Math.max(i, j) >= 2 ** this.zoom)
+                        continue;
+                    const img = new Image();
+                    img.alt = '';
+                    img.referrerPolicy = 'origin';
+                    img.onerror = fallback;
+                    img.style.left = i * 256 - x0 + 'px';
+                    img.style.top = j * 256 - y0 + 'px';
+                    img.src = 'https://tile.openstreetmap.org/' + this.zoom + '/' + i + '/' + j + '.png';
+                    tiles.append(img);
+                }
+        }
+        else
+            n.querySelector('small').textContent = '표시할 좌표가 없습니다';
         for (const label of ['+', '−', '전체']) {
             const b = document.createElement('button');
             b.textContent = label;
-            b.onclick = () => { if (label === '전체')
-                this.center(all);
-            else
-                this.span = Math.min(360, Math.max(.002, this.span * (label === '+' ? .55 : 1.8))); this.redraw(); };
+            b.onclick = () => {
+                if (label === '전체')
+                    this.center(all);
+                else {
+                    this.fit = false;
+                    this.zoom = Math.min(19, Math.max(3, this.zoom + (label === '+' ? 1 : -1)));
+                }
+                this.redraw();
+            };
             n.querySelector('aside').append(b);
         }
-        let i = 0;
-        return all.filter(p => {
-            if (p.longitude == null || p.latitude == null)
-                return true;
-            const left = 50 + (p.longitude - this.x) * 100 / this.span, top = 50 - (p.latitude - this.y) * 100 / this.span;
-            if (Math.min(left, top) < 0 || Math.max(left, top) > 100)
-                return false;
-            const b = document.createElement('button');
-            b.className = 'pin';
-            b.style.left = left + '%';
-            b.style.top = top + '%';
-            b.textContent = String(++i);
-            b.title = p.restaurant_name;
+        for (const { x, y, list } of groups.values()) {
+            const b = document.createElement('button'), count = list.length;
+            b.className = count > 1 ? 'pin cluster' : 'pin';
+            b.style.left = x / count + 'px';
+            b.style.top = y / count + 'px';
+            b.textContent = count > 1 ? String(count) : '●';
+            b.title = count > 1 ? count + '곳 확대' : list[0].restaurant_name;
+            b.setAttribute('aria-label', b.title);
             b.onclick = () => {
-                const a = document.createElement('a');
-                a.textContent = p.restaurant_name + ' · 상세 보기 →';
-                a.href = '#place/' + encodeURIComponent(p.restaurant_uid);
-                n.querySelector('#selected').replaceChildren(a);
-                document.querySelectorAll('.card').forEach(c => c.classList.toggle('active', c.dataset.id === p.restaurant_uid));
+                if (count > 1 && this.zoom < 19) {
+                    this.fit = false;
+                    this.focus = [(x / count + x0) / scale, (y / count + y0) / scale];
+                    this.zoom = Math.min(19, this.zoom + 2);
+                    this.redraw();
+                    return;
+                }
+                panel.replaceChildren(...list.map(p => {
+                    const a = document.createElement('a');
+                    a.textContent = p.restaurant_name + ' · 상세 보기 →';
+                    a.href = '#place/' + encodeURIComponent(p.restaurant_uid);
+                    return a;
+                }));
+                const ids = new Set(list.map(p => p.restaurant_uid));
+                document.querySelectorAll('.card').forEach(c => c.classList.toggle('active', ids.has(c.dataset.id)));
             };
             n.append(b);
-            return true;
-        });
+        }
+        return visible;
     }
 }
 
@@ -189,12 +300,58 @@ function choose(t) {
     document.querySelectorAll('#tiers button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tier === tier)));
 }
 document.querySelectorAll('#tiers button').forEach(b => b.onclick = () => { choose(b.dataset.tier); plot.center(filtered()); render(); });
+const saved = new Set();
+function placeTools(x) {
+    const area = x.address.split('원주시 ')[1]?.split(' ')[0] || '';
+    const q = encodeURIComponent([x.region, area, x.restaurant_name].filter(Boolean).join(' '));
+    const links = [
+        ['네이버 지도', 'https://map.naver.com/p/search/' + q],
+        ['카카오맵', 'https://map.kakao.com/?q=' + q],
+        ['Google 지도', 'https://www.google.com/maps/search/?api=1&query=' + q]
+    ];
+    if (x.latitude != null && x.longitude != null)
+        links.push(['길찾기', 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(x.latitude + ',' + x.longitude)]);
+    return '<div class="tools"><button id="star">' + (saved.has(x.restaurant_uid) ? '★ 저장됨' : '☆ 저장하기') + '</button><button id="copy">주소 복사</button></div><h2>가게 정보 찾기</h2><div class="tools">' + links.map(([title, url]) => '<a target="_blank" rel="noopener noreferrer" href="' + esc(url) + '">' + title + ' ↗</a>').join('') + '</div><p>지도에서 상호와 지역으로 검색합니다. 같은 이름의 다른 지점일 수 있으니 주소를 확인하세요.</p>';
+}
+function bindTools(x) {
+    el('copy').onclick = async () => {
+        try {
+            await navigator.clipboard.writeText(x.address);
+            el('copy').textContent = '복사 완료';
+        }
+        catch {
+            el('copy').textContent = '주소를 직접 선택해 주세요';
+        }
+    };
+    const star = el('star');
+    star.onclick = async () => {
+        const id = x.restaurant_uid, add = !saved.has(id);
+        star.disabled = true;
+        try {
+            if (store)
+                await store.favorite(id, add);
+            else
+                localStorage.setItem('beopka.saved', JSON.stringify(add ? [...saved, id] : [...saved].filter(v => v !== id)));
+            if (add)
+                saved.add(id);
+            else
+                saved.delete(id);
+            star.textContent = add ? '★ 저장됨' : '☆ 저장하기';
+        }
+        catch {
+            star.textContent = '저장 실패 · 다시 시도';
+        }
+        finally {
+            star.disabled = false;
+        }
+    };
+}
 function personalDetail(x) {
     const note = x.grade === 'C' ? '상호가 같은 결제 그룹입니다. 다른 지역 또는 다른 지점의 결제가 포함될 수 있어 추천 순위에서 제외했습니다.' : x.grade === 'B' ? '기존 결제와 상권 자료로 연결한 추정치입니다. 중복 검토 중인 기록은 집계하지 않습니다.' : x.grade === 'A' ? '결제 원문과 기존 식당 검증, 상호·주소·좌표가 일치하며 상권 후보가 하나입니다. 실제 결제 지점은 미확인입니다.' : '결제 지점 및 영업 근거 확인';
     return '<h2>' + esc(x.grade) + ' · ' + label(x) + ' · ' + statusOf(x) + '</h2><p>' + note + '</p><p>' + evidence(x) + ' 결제 ' + x.payment_count + '건 · ' + esc(x.first_date || '일자 미확인') + ' ~ ' + esc(x.recent_date) + '<br>기관 · ' + esc(x.organizations.join(', ') || '집계 제외') + '<br>건당 결제 중앙값 · ' + money(x.bill_median) + ' (인당 가격과 다릅니다)</p>' +
         '<h2>자료 근거</h2><p>원문 연결 ' + x.document_count + '건 · 지점 확인과 별개<br>' + esc(x.sources.join(' · ')) + (x.review_terms ? '<br>개인 이용 조건 검토 필요 · 외부 공유 금지' : '') + (x.place_hint ? '<br>기존 카카오 장소 ID 있음 · 재확인 필요' : '') + '</p>' +
         x.links.map((u, i) => '<a target="_blank" rel="noreferrer noopener" href="' + esc(u) + '">원주시 원문 ' + (i + 1) + ' ↗ </a>').join('') +
-        '<p><button id="locate">좌표 보기</button></p><details><summary>개인 관리 · 영업 상태 기록' + (store ? ' (이 브라우저에만 저장)' : '') + '</summary><form id="manage"><select aria-label="영업 상태" id="op"><option value="UNKNOWN">미확인</option><option value="OPEN">영업 확인</option><option value="CLOSED">폐업 확인</option></select><input id="proof" required maxlength="300" placeholder="영업 확인 근거 (개인정보 제외)">' + (['A', 'S'].includes(x.grade) ? '<input id="branch" maxlength="300" placeholder="선택 · 모든 결제의 지점 입증 근거">' : '') + '<button>저장</button></form><p id="result"></p></details>';
+        '<p><button id="locate">지도에서 보기</button></p><details><summary>개인 관리 · 영업 상태 기록' + (store ? ' (이 브라우저에만 저장)' : '') + '</summary><form id="manage"><select aria-label="영업 상태" id="op"><option value="UNKNOWN">미확인</option><option value="OPEN">영업 확인</option><option value="CLOSED">폐업 확인</option></select><input id="proof" required maxlength="300" placeholder="영업 확인 근거 (개인정보 제외)">' + (['A', 'S'].includes(x.grade) ? '<input id="branch" maxlength="300" placeholder="선택 · 모든 결제의 지점 입증 근거">' : '') + '<button>저장</button></form><p id="result"></p></details>';
 }
 let items = [], asof = '', demo = false;
 function options(id, values, label) {
@@ -204,8 +361,9 @@ function options(id, values, label) {
         select.add(new Option(s, s));
 }
 function filtered() {
+    const route = location.hash.slice(1);
     const mode = val('sort');
-    return items.filter(x => (!personal || ((tier === 'all' ? level(x) !== 'closed' : level(x) === tier) && (!+val('bill') || (x.bill_median != null && x.bill_median <= +val('bill'))))) && (!val('region') || x.region === val('region')) && x.restaurant_name.toLowerCase().includes(val('query').trim().toLowerCase())
+    return items.filter(x => (!personal || ((route === 'ranking' ? level(x) === 'rank' : route === 'saved' ? saved.has(x.restaurant_uid) && level(x) !== 'closed' : tier === 'all' ? level(x) !== 'closed' : level(x) === tier) && (!+val('bill') || (x.bill_median != null && x.bill_median <= +val('bill'))))) && (!val('region') || x.region === val('region')) && (x.restaurant_name + ' ' + x.address).toLowerCase().includes(val('query').trim().toLowerCase())
         && (!val('category') || x.category === val('category')) && (!val('org') || x.organizations?.includes(val('org')))
         && x.visits >= +val('visits') && (!+val('price') || (x.median_price != null && x.median_price <= +val('price')))
         && (!+val('recent') || Date.parse(asof) - Date.parse(x.recent_date) <= +val('recent') * 86400000))
@@ -215,7 +373,11 @@ function stats(x) { return '<div class="metrics">' + [[personal ? evidence(x) + 
 function render(more = false) {
     if (!more)
         limit = 60;
-    const route = location.hash.slice(1) || 'home', map = route === 'map', listing = map || route === 'home';
+    const route = location.hash.slice(1) || 'home', map = route === 'map', ranking = personal && route === 'ranking', bookmarks = personal && route === 'saved', listing = map || route === 'home' || ranking || bookmarks;
+    el('tiers').hidden = !personal || ranking || bookmarks;
+    el('ranking-note').hidden = !ranking;
+    el('cards').classList.toggle('ranklist', ranking);
+    el('sort').children[0].textContent = ranking ? '종합 점수순' : '추천순';
     document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + route));
     el('intro').hidden = route !== 'home';
     el('explore').hidden = !listing;
@@ -230,10 +392,12 @@ function render(more = false) {
             html += '<h1>이용 기록을 읽는 법</h1><h2>한 날짜에 한 기관은 한 번</h2><p>같은 식당의 분할 결제는 한 기관의 하루 방문 한 번으로 계산합니다. 기관 수, 방문일 수, 이용한 달과 최근 이용일을 함께 반영합니다. 총액은 순위에 반영하지 않습니다.</p><h2>무엇을 확인하나요?</h2><p>결제 원문과 지점, 현재 영업 근거를 따로 확인합니다. 이용허가와 출처 표시를 검토한 자료만 공개합니다. 공공기관 이용은 맛이나 위생의 보증이 아닙니다. 수집 기간과 공개 범위에 따라 기관별 기록량이 다릅니다.</p><h2>출처와 정정 요청</h2><p>상세 화면에 표시된 자료별 출처와 이용 조건을 확인하세요. 현재 검토 중인 원주시청 자료는 공개하지 않습니다. 정보가 다르면 식당명, 잘못된 항목, 확인 날짜와 공개 근거 링크를 적어 서비스 운영 담당자에게 전달해 주세요. 개발판에는 외부 전송 기능이 없습니다.</p>';
         else {
             const x = items.find(x => 'place/' + encodeURIComponent(x.restaurant_uid) === route);
-            html += x ? '<h1>' + esc(x.restaurant_name) + '</h1><p>' + esc(x.category) + ' · ' + esc(x.address) + '</p>' + stats(x) + (personal ? personalDetail(x) :
+            html += x ? '<h1>' + esc(x.restaurant_name) + '</h1><p>' + esc(x.category) + ' · ' + esc(x.address) + '</p>' + stats(x) + (personal ? placeTools(x) + personalDetail(x) :
                 '<h2>추천 근거 · ' + x.score.toFixed(1) + '점</h2><p>' + esc(x.first_date) + ' ~ ' + esc(x.recent_date) + ' · ' + x.active_months + '개월에 걸쳐 이용 · 단체 ' + x.group_visits + '회</p><p>공개 기관 · ' + esc(x.organizations?.join(', ') || '정보 없음') + '<br>결제 합계 · ' + money(x.amount_sum) + '<br>가격 검증 표본 · ' + x.price_samples + '건</p><h2>검증과 출처</h2><p>' + (demo ? '합성 자료 · 실제 검증 대상 아님' : '지점 및 결제 근거 확인') + '<br>영업 상태 · ' + (x.operation_status === 'OPEN' ? '영업 확인' : '미확인') + ' (' + esc(x.checked_at) + ')<br>출처 · ' + esc(x.sources.join(', ')) + '</p><button id="locate">' + (x.latitude == null ? '좌표 미확인' : '지도에서 보기') + '</button>') : '<p>식당을 찾을 수 없습니다.</p>';
         }
         el('page').innerHTML = html;
+        if (el('star'))
+            bindTools(items.find(x => 'place/' + encodeURIComponent(x.restaurant_uid) === route));
         if (el('manage'))
             el('manage').onsubmit = async (e) => {
                 e.preventDefault();
@@ -261,10 +425,18 @@ function render(more = false) {
     let rows = filtered();
     if (map)
         rows = plot.draw(rows);
-    el('count').textContent = (map ? '지도 주변' : personal ? '식당 탐색' : '추천 식당') + ' · ' + rows.length;
-    let marker = 0;
-    el('cards').innerHTML = (map ? rows : rows.slice(0, limit)).map((x, i) => (personal && (!i || level(x) !== level(rows[i - 1])) ? '<h3 class="group">' + ({ rank: 'S·A 추천', B: 'B · 추정 연결', C: 'C · 동명 후보', closed: '폐업 이력' }[level(x)]) + '</h3>' : '') + '<a class="card" data-id="' + esc(x.restaurant_uid) + '" href="#place/' + encodeURIComponent(x.restaurant_uid) + '"><div class="row"><small>' + esc(x.region) + ' · ' + esc(x.category) + '</small><b>' + (personal ? esc(x.grade) + ' · ' + label(x) + (x.recommendation_eligible ? ' ' + x.score.toFixed(1) : '') : '추천 ' + x.score.toFixed(1)) + '</b></div><h3>' + (map && x.latitude != null && x.longitude != null ? ++marker + '. ' : '') + esc(x.restaurant_name) + ' <span>↗</span></h3><p>' + loc(x) + '</p>' + stats(x) + '<div class="last">' + (personal ? statusOf(x) + ' · ' + (x.recent_date ? '최근 기록 ' + esc(x.recent_date) : '중복 검토 중') : '최근 이용 ' + esc(x.recent_date) + ' · ' + x.active_months + '개월 이용') + '</div></a>').join('') ||
-        '<div class="empty"><h2>' + (items.length ? '검색 조건에 맞는 식당이 없습니다' : '공개할 수 있는 식당을 확인하고 있습니다') + '</h2><p>' + (items.length ? '조건을 바꾸거나 지도 범위를 넓혀 보세요.' : '결제 기록과 실제 지점, 영업 상태, 공개 권한을 확인한 뒤 소개합니다.') + '</p><a href="#about">검증 방식 알아보기 →</a></div>';
+    el('count').textContent = (ranking ? '식당 랭킹' : bookmarks ? '저장한 식당' : map ? '지도 주변' : personal ? '식당 탐색' : '추천 식당') + ' · ' + rows.length;
+    const key = val('sort');
+    let position = 0;
+    const badge = (x, i) => {
+        if (!ranking)
+            return '';
+        if (i === 0 || x[key] !== rows[i - 1][key])
+            position = i + 1;
+        return '<span class="ranknum">' + position + '위</span>';
+    };
+    el('cards').innerHTML = (map ? rows : rows.slice(0, limit)).map((x, i) => (!ranking && personal && (!i || level(x) !== level(rows[i - 1])) ? '<h3 class="group">' + ({ rank: 'S·A 추천', B: 'B · 추정 연결', C: 'C · 동명 후보', closed: '폐업 이력' }[level(x)]) + '</h3>' : '') + '<a class="card" data-id="' + esc(x.restaurant_uid) + '" href="#place/' + encodeURIComponent(x.restaurant_uid) + '"><div class="row"><small>' + badge(x, i) + (saved.has(x.restaurant_uid) ? '★ ' : '') + esc(x.region) + ' · ' + esc(x.category) + '</small><b>' + (personal ? esc(x.grade) + ' · ' + label(x) + (x.recommendation_eligible ? ' ' + x.score.toFixed(1) : '') : '추천 ' + x.score.toFixed(1)) + '</b></div><h3>' + esc(x.restaurant_name) + ' <span>↗</span></h3><p>' + loc(x) + '</p>' + stats(x) + '<div class="last">' + (personal ? statusOf(x) + ' · ' + (x.recent_date ? '최근 기록 ' + esc(x.recent_date) : '중복 검토 중') : '최근 이용 ' + esc(x.recent_date) + ' · ' + x.active_months + '개월 이용') + '</div></a>').join('') ||
+        '<div class="empty"><h2>' + (bookmarks && !saved.size ? '저장한 식당이 없습니다' : items.length ? '검색 조건에 맞는 식당이 없습니다' : '공개할 수 있는 식당을 확인하고 있습니다') + '</h2><p>' + (bookmarks && !saved.size ? '식당 상세에서 ☆ 저장하기를 눌러주세요.' : items.length ? '조건을 바꾸거나 지도 범위를 넓혀 보세요.' : '결제 기록과 실제 지점, 영업 상태, 공개 권한을 확인한 뒤 소개합니다.') + '</p><a href="#about">검증 방식 알아보기 →</a></div>';
     if (!map && rows.length > limit) {
         const more = document.createElement('button');
         more.id = 'more';
@@ -290,12 +462,17 @@ window.onhashchange = () => { render(); window.scrollTo(0, 0); };
 const store = window.personalStore;
 async function load() {
     const data = store ? await store.read() : await (await fetch('/catalog.json')).json();
+    saved.clear();
+    for (const id of (store ? data.favorites : JSON.parse(localStorage.getItem('beopka.saved') || '[]')) || [])
+        saved.add(id);
     personal = data.mode === 'PRIVATE_PERSONAL';
     el('tiers').hidden = el('billLabel').hidden = !personal;
     demo = data.demo === true;
     asof = data.as_of;
     items = data.items.filter((x) => personal ? x.origin === 'PRIVATE_PERSONAL' : demo ? x.origin === 'SYNTHETIC' : x.origin === 'REAL' && x.publication_status === 'APPROVED' && x.recommendation_eligible === true);
     if (personal) {
+        el('ranking-tab').hidden = false;
+        el('saved-tab').hidden = false;
         el('intro').querySelector('p').textContent = '기관별 결제일과 건당 지출을 비교하세요.';
         el('visits').parentNode.firstChild.textContent = '기관별 결제일 합계';
         el('visits').querySelectorAll('option').forEach(o => o.textContent = o.textContent?.replace('회', '일') || '');
