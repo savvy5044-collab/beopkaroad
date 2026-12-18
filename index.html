@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>법카로드 · 지역 식당 탐색</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://tile.openstreetmap.org; style-src 'unsafe-inline'; script-src 'sha256-WozsuE8t64KAxa7d6Hqz2y+5pzLMU5lpW0H4yOEU0iU='; base-uri 'none'; form-action 'none'"><style>*{box-sizing:border-box} [hidden]{display:none!important}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>법카로드 · 지역 식당 탐색</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://tile.openstreetmap.org; style-src 'unsafe-inline'; script-src 'sha256-tr/bqyX+xXOJLFywI6MTwa2Uve6xwsQYJZouojYgOrc='; base-uri 'none'; form-action 'none'"><style>*{box-sizing:border-box} [hidden]{display:none!important}
 :root{--ink:#193b34;--rust:#bd4222;--line:#dce1d9;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:#faf9f4;letter-spacing:-.03em;word-break:keep-all}
 body,h1,h2,h3,p{margin:0}button,select,input{font:inherit;color:inherit;border:1px solid var(--line);background:white;padding:10px 14px;border-radius:10px;min-width:0}button,a,select{cursor:pointer}button{background:var(--ink);color:white;font-weight:700}button:hover{background:#31665c}a{text-decoration:none;color:inherit}
 header{background:white;border-bottom:1px solid var(--line)}main,.bar{width:min(1140px,92%);margin:auto}.row,.bar,.logo,nav,.search,#intro,.metrics{display:flex;align-items:center;justify-content:space-between}.bar{height:78px}.logo{font-size:25px;font-weight:900;letter-spacing:-1.7px;gap:6px}nav{gap:32px;font-weight:600;color:#61716c}nav a{padding:10px 0}nav .active{color:var(--rust);box-shadow:0 2px var(--rust)}
@@ -121,6 +121,18 @@ body #lock{min-height:40px;padding:8px 14px}
 #tiers{scrollbar-width:thin}
 #intro img{max-height:100%;object-fit:contain;object-position:right bottom}
 @media(max-width:800px){#tiers{scrollbar-width:none}#intro img{max-height:79%}#intro p{font-size:clamp(10px,3vw,13px)}}
+#page .road{font-weight:700;margin:0 0 10px}
+.providers{border-block:1px solid var(--line);margin-bottom:12px}
+.provider{display:grid;grid-template-columns:minmax(90px,1fr) auto auto;gap:8px;align-items:center;padding:10px 0}
+.provider+.provider{border-top:1px solid var(--line)}
+.provider strong{font-size:15px}
+#page .provider a{display:flex;align-items:center;justify-content:center;padding:9px 13px;min-height:44px;background:#eff4f1;border-radius:10px;color:var(--ink);font-size:14px}
+#page .provider a:last-child{background:var(--ink);color:white}
+#page .provider a:hover{background:#216856;color:white}
+.link-editor{margin:16px 0}
+.link-editor summary{font-weight:700;padding-block:12px}
+#place-links input{display:block;width:100%;margin:4px 0 12px}
+@media(max-width:480px){.provider{gap:4px;grid-template-columns:1fr auto auto}.provider strong{font-size:13px}#page .provider a{padding:7px;font-size:12px}}
 #unlock{max-width:440px;width:92%;margin:12vh auto;background:white;padding:32px;border:1px solid #dfe5df;border-radius:24px}#unlock>*{margin:10px 0;width:100%}#unlock strong{color:#cf492f}#lock{padding:5px 10px;font-size:13px}</style></head><body><form id="unlock"><img class="cover" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMjQwIj4KPGRlZnM+CiA8cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjciIGhlaWdodD0iNyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMyIgY3k9IjMiIHI9IjEiIGZpbGw9IiNkOWZiYTEiIG9wYWNpdHk9Ii4yNSIvPjwvcGF0dGVybj4KIDxjbGlwUGF0aCBpZD0iYiI+PHBhdGggZD0iTTE0MCAxMzdRMTU1IDIxMiAyNTYgMjE0UTM1NSAyMTMgMzcyIDEzN1oiLz48L2NsaXBQYXRoPgo8L2RlZnM+CjxjaXJjbGUgZmlsbD0iI2Q2ZmI4MyIgY3g9IjMzOSIgY3k9IjExNyIgcj0iOTciLz4KPHBhdGggZmlsbD0iIzI4Nzc2OCIgZD0iTTQwIDE4N0wxNDMgNzRsMzkgMzMgMzEtMjIgODcgNjMgNTgtNzAgMjggMjggMzQtMzkgMTE5IDEwMnY3MUg1MloiLz4KPHBhdGggZmlsbD0iIzFhNTM0ZCIgZD0iTTAgMjA4TDExOCAxMTZsMTEyIDkwIDEzMS02MiAyOSAxMyA1My01NyA3NyA1NXY4NUgwWiIvPgo8cGF0aCBmaWxsPSJ1cmwoI2RvdHMpIiBkPSJNMjYgMTk3TDE0MyA3NGw3MiAxMDUgMjI1LTcyIDEwOSA1OHY2NEgwWiIvPgo8cGF0aCBkPSJNMzIgMTg3cTk4LTM3IDIyNiAwdDI2NC0yNHY3N0gwWiIgZmlsbD0iIzEwM2MzNyIvPgo8ZyBmaWxsPSIjZmVmOWRmIj48cGF0aCBkPSJNNzkgNTRxMyAxOCAxNyAxOC0xNCAwLTE3IDE4LTItMTgtMTctMTggMTUgMCAxNy0xOE00NDQgMjdxMiAxMiAxMiAxMi0xMCAwLTEyIDEyLTItMTItMTItMTIgMTAgMCAxMi0xMk00MDcgMTM3cTIgMTUgMTUgMTUtMTMgMC0xNSAxNS0yLTE1LTE1LTE1IDEzIDAgMTUtMTUiLz48Y2lyY2xlIGN4PSIxMTMiIGN5PSIzMSIgcj0iMyIvPjxjaXJjbGUgY3g9IjQ3MCIgY3k9Ijg3IiByPSIzIi8+PC9nPgo8ZWxsaXBzZSBjeD0iMjU1IiBjeT0iMjE5IiByeD0iMTUwIiByeT0iMTEiIGZpbGw9IiMwODI5MjUiLz4KPGcgc3Ryb2tlPSIjMDgyOTI1IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cmVjdCB4PSIyMTUiIHk9IjE5NiIgd2lkdGg9IjgyIiBoZWlnaHQ9IjIyIiByeD0iNyIgZmlsbD0iI2ZkZjNkMSIvPgo8cGF0aCBkPSJNMTQwIDEzN1ExNTUgMjEyIDI1NiAyMTRRMzU1IDIxMyAzNzIgMTM3WiIgZmlsbD0iI2ZmZjRkNCIvPgo8ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMTM2IiByeD0iMTE2IiByeT0iMzUiIGZpbGw9IiNmZmY2ZDUiLz4KPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjE0MCIgcng9IjEwNCIgcnk9IjI1IiBmaWxsPSIjZWM2MjM4Ii8+CjxnIGNsaXAtcGF0aD0idXJsKCNiKSI+PHBhdGggc3Ryb2tlPSIjMTU3NTViIiBzdHJva2Utd2lkdGg9IjEwIiBmaWxsPSJub25lIiBkPSJNMTI0IDE0NFEyNTYgMjIwIDM5MCAxNDQiLz48cGF0aCBzdHJva2U9IiNmODc1NDAiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIgZD0iTTEyNSAxNThRMjU2IDIzMCAzOTAgMTU4Ii8+PC9nPgo8ZyBmaWxsPSIjN2VjNTYxIj48cGF0aCBkPSJNMjA0IDEzOXEtMzktMy0zOC00MSAzMCAyIDM4IDQxWiIvPjxwYXRoIGQ9Ik0yMDAgMTM2cS05LTQzIDIzLTUyIDExIDMxLTIzIDUyWiIvPjwvZz4KPGVsbGlwc2UgdHJhbnNmb3JtPSJyb3RhdGUoMjMgMzE2IDEyOSkiIGN4PSIzMTYiIGN5PSIxMjkiIHJ4PSIzMCIgcnk9IjIxIiBmaWxsPSIjZmZmOGRjIi8+PGNpcmNsZSBjeD0iMzE2IiBjeT0iMTI5IiByPSIxMiIgc3Ryb2tlPSJub25lIiBmaWxsPSIjZmZhNzJmIi8+CjxwYXRoIGQ9Ik0yMDggNTVMNDE2IDdsMyA4LTIxMCA0NFpNMjEwIDY1bDIxMy0zNyAyIDgtMjE0IDMzWiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSIjZmQ4OTU0Ii8+CjwvZz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPHBhdGggZD0iTTIyNSAxMzljMjgtNDItMjMtODMgMTMtODhzLTEgNjQgMjIgODltLTIwIDNjMjQtNDktMTctOTAgMTQtOTZzMSA1NCAyNSA5MW0tODAtMXE0NSAyMyA5MSAxbS0xMDUgNXEzNyAyNiAxMzIgNiIgc3Ryb2tlPSIjZmZjYzY4IiBzdHJva2Utd2lkdGg9IjgiLz4KPHBhdGggZD0iTTE4NyA3MXEtMTQtMTAtNC0yMnQtMi0xOW0tMjAgNTNxLTE2LTktNi0xOSIgc3Ryb2tlPSIjZmZmY2U4IiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTTI5NCAxNDhsNy02bS05NSA2IDktM205OCAxMSA2LTdtLTk2IDcgNy0zIiBzdHJva2U9IiMxMTYzNGIiIHN0cm9rZS13aWR0aD0iNSIvPgo8L2c+PC9zdmc+Cg=="><strong>법카로드</strong><h1>원주, 자주 찾은 한 끼</h1><p>비밀번호를 입력해 개인 기록을 열어보세요.</p><input type="password" id="passphrase" required autocomplete="current-password" aria-label="비밀번호" placeholder="비밀번호"><button>열기</button><p id="message" role="status"></p></form><div id="site" hidden>
 <header><div class="bar"><a class="logo" href="#home"><svg viewBox="0 0 36 36" width="36" aria-hidden="true"><path fill="#db512d" d="M18 35Q3 21 3 15a15 15 0 1 1 30 0Q33 22 18 35"/><path fill="white" d="M9 14h18q-1 9-9 9t-9-9"/><path stroke="white" stroke-width="2" d="m17 12 7-7m-3 7 7-5"/></svg>법카로드</a><nav><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 .01 0M15 15l6 6"/></svg>탐색</a><a id="ranking-tab" hidden href="#ranking"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10h5v10M9 20V4h6v16M15 20v-7h5v7H4"/></svg>랭킹</a><a href="#map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-2 6 3 7-2v15l-7 2-6-3-7 2ZM9 3v15M15 6v15"/></svg>지도</a><a id="saved-tab" hidden href="#saved"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>저장</a><a href="#about"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .01 0M12 11v5M12 8h.01"/></svg>안내</a></nav><button id="lock">잠금</button></div></header>
 <main><section id="intro"><div><small>●　원주 식당 가이드</small><h1>자주 찾은 식당에는<br>이유가 있으니까.</h1><p id="summary">공공기관 결제 기록으로 비교하는 한 끼</p></div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMjQwIj4KPGRlZnM+CiA8cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjciIGhlaWdodD0iNyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMyIgY3k9IjMiIHI9IjEiIGZpbGw9IiNkOWZiYTEiIG9wYWNpdHk9Ii4yNSIvPjwvcGF0dGVybj4KIDxjbGlwUGF0aCBpZD0iYiI+PHBhdGggZD0iTTE0MCAxMzdRMTU1IDIxMiAyNTYgMjE0UTM1NSAyMTMgMzcyIDEzN1oiLz48L2NsaXBQYXRoPgo8L2RlZnM+CjxjaXJjbGUgZmlsbD0iI2Q2ZmI4MyIgY3g9IjMzOSIgY3k9IjExNyIgcj0iOTciLz4KPHBhdGggZmlsbD0iIzI4Nzc2OCIgZD0iTTQwIDE4N0wxNDMgNzRsMzkgMzMgMzEtMjIgODcgNjMgNTgtNzAgMjggMjggMzQtMzkgMTE5IDEwMnY3MUg1MloiLz4KPHBhdGggZmlsbD0iIzFhNTM0ZCIgZD0iTTAgMjA4TDExOCAxMTZsMTEyIDkwIDEzMS02MiAyOSAxMyA1My01NyA3NyA1NXY4NUgwWiIvPgo8cGF0aCBmaWxsPSJ1cmwoI2RvdHMpIiBkPSJNMjYgMTk3TDE0MyA3NGw3MiAxMDUgMjI1LTcyIDEwOSA1OHY2NEgwWiIvPgo8cGF0aCBkPSJNMzIgMTg3cTk4LTM3IDIyNiAwdDI2NC0yNHY3N0gwWiIgZmlsbD0iIzEwM2MzNyIvPgo8ZyBmaWxsPSIjZmVmOWRmIj48cGF0aCBkPSJNNzkgNTRxMyAxOCAxNyAxOC0xNCAwLTE3IDE4LTItMTgtMTctMTggMTUgMCAxNy0xOE00NDQgMjdxMiAxMiAxMiAxMi0xMCAwLTEyIDEyLTItMTItMTItMTIgMTAgMCAxMi0xMk00MDcgMTM3cTIgMTUgMTUgMTUtMTMgMC0xNSAxNS0yLTE1LTE1LTE1IDEzIDAgMTUtMTUiLz48Y2lyY2xlIGN4PSIxMTMiIGN5PSIzMSIgcj0iMyIvPjxjaXJjbGUgY3g9IjQ3MCIgY3k9Ijg3IiByPSIzIi8+PC9nPgo8ZWxsaXBzZSBjeD0iMjU1IiBjeT0iMjE5IiByeD0iMTUwIiByeT0iMTEiIGZpbGw9IiMwODI5MjUiLz4KPGcgc3Ryb2tlPSIjMDgyOTI1IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cmVjdCB4PSIyMTUiIHk9IjE5NiIgd2lkdGg9IjgyIiBoZWlnaHQ9IjIyIiByeD0iNyIgZmlsbD0iI2ZkZjNkMSIvPgo8cGF0aCBkPSJNMTQwIDEzN1ExNTUgMjEyIDI1NiAyMTRRMzU1IDIxMyAzNzIgMTM3WiIgZmlsbD0iI2ZmZjRkNCIvPgo8ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMTM2IiByeD0iMTE2IiByeT0iMzUiIGZpbGw9IiNmZmY2ZDUiLz4KPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjE0MCIgcng9IjEwNCIgcnk9IjI1IiBmaWxsPSIjZWM2MjM4Ii8+CjxnIGNsaXAtcGF0aD0idXJsKCNiKSI+PHBhdGggc3Ryb2tlPSIjMTU3NTViIiBzdHJva2Utd2lkdGg9IjEwIiBmaWxsPSJub25lIiBkPSJNMTI0IDE0NFEyNTYgMjIwIDM5MCAxNDQiLz48cGF0aCBzdHJva2U9IiNmODc1NDAiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIgZD0iTTEyNSAxNThRMjU2IDIzMCAzOTAgMTU4Ii8+PC9nPgo8ZyBmaWxsPSIjN2VjNTYxIj48cGF0aCBkPSJNMjA0IDEzOXEtMzktMy0zOC00MSAzMCAyIDM4IDQxWiIvPjxwYXRoIGQ9Ik0yMDAgMTM2cS05LTQzIDIzLTUyIDExIDMxLTIzIDUyWiIvPjwvZz4KPGVsbGlwc2UgdHJhbnNmb3JtPSJyb3RhdGUoMjMgMzE2IDEyOSkiIGN4PSIzMTYiIGN5PSIxMjkiIHJ4PSIzMCIgcnk9IjIxIiBmaWxsPSIjZmZmOGRjIi8+PGNpcmNsZSBjeD0iMzE2IiBjeT0iMTI5IiByPSIxMiIgc3Ryb2tlPSJub25lIiBmaWxsPSIjZmZhNzJmIi8+CjxwYXRoIGQ9Ik0yMDggNTVMNDE2IDdsMyA4LTIxMCA0NFpNMjEwIDY1bDIxMy0zNyAyIDgtMjE0IDMzWiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSIjZmQ4OTU0Ii8+CjwvZz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPHBhdGggZD0iTTIyNSAxMzljMjgtNDItMjMtODMgMTMtODhzLTEgNjQgMjIgODltLTIwIDNjMjQtNDktMTctOTAgMTQtOTZzMSA1NCAyNSA5MW0tODAtMXE0NSAyMyA5MSAxbS0xMDUgNXEzNyAyNiAxMzIgNiIgc3Ryb2tlPSIjZmZjYzY4IiBzdHJva2Utd2lkdGg9IjgiLz4KPHBhdGggZD0iTTE4NyA3MXEtMTQtMTAtNC0yMnQtMi0xOW0tMjAgNTNxLTE2LTktNi0xOSIgc3Ryb2tlPSIjZmZmY2U4IiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTTI5NCAxNDhsNy02bS05NSA2IDktM205OCAxMSA2LTdtLTk2IDcgNy0zIiBzdHJva2U9IiMxMTYzNGIiIHN0cm9rZS13aWR0aD0iNSIvPgo8L2c+PC9zdmc+Cg==" alt=""></section>
@@ -171,6 +183,7 @@ form.onsubmit=async e=>{
    const changes=await notes()
    const result=structuredClone(data)
    for(const x of result.items){
+    x.customLinks=changes.__placeLinks?.[x.restaurant_uid]||[]
     const event=changes[x.restaurant_uid]
     if(x.operation_status==='CLOSED')continue
     if(event){x.operation_status=event.state;x.checked_at=event.date}
@@ -183,6 +196,11 @@ form.onsubmit=async e=>{
    }
    result.favorites=changes.__favorites||[]
    return result
+  },
+  async placeLinks(id,links){
+   const changes=await notes()
+   changes.__placeLinks={...changes.__placeLinks,[id]:links}
+   await persist(changes)
   },
   async favorite(id,add){
    const changes=await notes()
@@ -399,19 +417,82 @@ function choose(t) {
 }
 document.querySelectorAll('#tiers button').forEach(b => b.onclick = () => { choose(b.dataset.tier); plot.center(filtered()); render(); });
 const saved = new Set();
+const providers = ['네이버 지도', '카카오맵', 'Google 지도'];
+const mapHosts = [
+    ['map.naver.com', 'm.map.naver.com', 'm.place.naver.com', 'pcmap.place.naver.com', 'naver.me'],
+    ['place.map.kakao.com', 'map.kakao.com', 'kko.to', 'kakaomap.kakao.com'],
+    ['maps.app.goo.gl', 'maps.google.com', 'maps.google.co.kr', 'www.google.com', 'www.google.co.kr', 'goo.gl']
+];
+function checkedLink(raw, index) {
+    try {
+        const url = new URL(raw.trim());
+        if (url.protocol !== 'https:' || url.username || url.password || url.port || url.href.length > 2048 ||
+            !mapHosts[index].includes(url.hostname) || url.pathname === '/')
+            return '';
+        if ((url.hostname.startsWith('www.') || url.hostname === 'goo.gl') && !url.pathname.startsWith('/maps/'))
+            return '';
+        return url.href;
+    }
+    catch {
+        return '';
+    }
+}
+function mapLinks(x) {
+    const shortCity = x.region.replace(/([가-힣]{2,})시$/, '$1');
+    const name = x.restaurant_name.trim().replace(/\s+/g, ' ');
+    const query = encodeURIComponent(shortCity + ' ' + name);
+    const road = x.address && x.address !== '주소 미확인' ? x.address.trim() : '';
+    const address = encodeURIComponent(road);
+    const lat = x.latitude, lon = x.longitude;
+    const point = lat != null && lon != null && lat >= 33 && lat <= 39 && lon >= 124 && lon <= 132 ? lat + ',' + lon : '';
+    const google = 'https://www.google.com/maps/search/?api=1&query=';
+    const lookup = ['https://map.naver.com/p/search/' + query,
+        'https://map.kakao.com/link/search/' + query,
+        google + encodeURIComponent(name + ' ' + (road || x.region))];
+    const position = [road ? 'https://map.naver.com/p/search/' + address : '',
+        point ? 'https://map.kakao.com/link/map/' + encodeURIComponent(name) + ',' + point : road ? 'https://map.kakao.com/link/search/' + address : '',
+        point || road ? google + (point ? encodeURIComponent(point) : address) : ''];
+    return { lookup, position, point };
+}
 function placeTools(x) {
-    const area = x.address.split('원주시 ')[1]?.split(' ')[0] || '';
-    const q = encodeURIComponent([x.region, area, x.restaurant_name].filter(Boolean).join(' '));
-    const links = [
-        ['네이버 지도', 'https://map.naver.com/p/search/' + q],
-        ['카카오맵', 'https://map.kakao.com/?q=' + q],
-        ['Google 지도', 'https://www.google.com/maps/search/?api=1&query=' + q]
-    ];
-    if (x.latitude != null && x.longitude != null)
-        links.push(['길찾기', 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(x.latitude + ',' + x.longitude)]);
-    return '<div class="tools"><button id="star">' + (saved.has(x.restaurant_uid) ? '★ 저장됨' : '☆ 저장하기') + '</button><button id="copy">주소 복사</button></div><h2>가게 정보 찾기</h2><div class="tools">' + links.map(([title, url]) => '<a target="_blank" rel="noopener noreferrer" href="' + esc(url) + '">' + title + ' ↗</a>').join('') + '</div><p>지도에서 상호와 지역으로 검색합니다. 같은 이름의 다른 지점일 수 있으니 주소를 확인하세요.</p>';
+    const { lookup, position, point } = mapLinks(x);
+    const external = (url, label) => '<a target="_blank" rel="noopener noreferrer" href="' + esc(url) + '">' + esc(label) + ' ↗</a>';
+    const links = providers.map((label, i) => {
+        const direct = checkedLink(x.customLinks?.[i] || '', i);
+        return '<div class="provider"><strong>' + label + '</strong>' +
+            (position[i] ? external(position[i], i === 0 || !point ? '주소 보기' : '위치 보기') : '') +
+            external(direct || lookup[i], direct ? '저장한 가게' : '상호 검색') + '</div>';
+    }).join('');
+    const edit = store?.placeLinks ? '<details class="link-editor"><summary>내가 찾은 업체 링크 저장</summary><p>지도 앱에서 주소가 맞는 업체의 공유 링크를 복사해 붙여넣으세요. 이 브라우저에 암호화해 저장합니다. 빈칸으로 저장하면 검색으로 돌아갑니다.</p><form id="place-links">' + providers.map((label, i) => '<label>' + label + '<input type="url" autocomplete="off" maxlength="2048" placeholder="https://" value="' + esc(checkedLink(x.customLinks?.[i] || '', i)) + '"></label>').join('') + '<button>링크 저장</button></form></details>' : '';
+    return '<div class="tools"><button id="star">' + (saved.has(x.restaurant_uid) ? '★ 저장됨' : '☆ 저장하기') + '</button><button id="copy">주소 복사</button>' +
+        (point ? external('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(point), '길찾기') : '') +
+        '</div><h2>가게 위치와 상세 정보</h2><p class="road">' + esc(x.address) + '</p><div class="providers">' + links + '</div><p>위치는 상권 자료 기준입니다. 리뷰와 영업시간은 상호 검색 후 건물번호와 지점을 확인하세요.</p>' + edit + '<p role="status" id="link-status"></p>';
 }
 function bindTools(x) {
+    const editor = el('place-links');
+    if (editor && store)
+        editor.onsubmit = async (e) => {
+            e.preventDefault();
+            const raw = Array.from(editor.querySelectorAll('input'), field => field.value.trim());
+            const links = raw.map(checkedLink);
+            const bad = raw.findIndex((v, i) => v && !links[i]);
+            if (bad !== -1) {
+                el('link-status').textContent = providers[bad] + '의 HTTPS 지도 공유 링크를 입력하세요.';
+                editor.querySelectorAll('input')[bad].focus();
+                return;
+            }
+            try {
+                await store.placeLinks(x.restaurant_uid, links);
+                x.customLinks = links;
+                if (location.hash === '#place/' + encodeURIComponent(x.restaurant_uid)) {
+                    render();
+                    el('link-status').textContent = '업체 링크를 저장했습니다.';
+                }
+            }
+            catch {
+                el('link-status').textContent = '저장 공간을 확인한 후 다시 시도하세요.';
+            }
+        };
     el('copy').onclick = async () => {
         try {
             await navigator.clipboard.writeText(x.address);
