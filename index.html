@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>법카로드 · 지역 식당 탐색</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src data: https://tile.openstreetmap.org; style-src 'unsafe-inline'; script-src 'sha256-7X3WtFiSZ1hlLbEsAKIdWhO12G+s0pBYPwv/TWMPEds='; base-uri 'none'; form-action 'none'"><style>:root{--accent:#252529;--ink:#1c1c20;--line:#e5e7e6;--mute:#66666e;--paper:#f8f8fa;--red:#df5a49;--tint:#f1f1f4;--cream:#ffffff}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>법카로드 · 지역 식당 탐색</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src data: https://tile.openstreetmap.org; style-src 'unsafe-inline'; script-src 'sha256-b4FsF4N0+20lCL36PcJRhq3AYtXafwVBODQ0rZ3Lty0='; base-uri 'none'; form-action 'none'"><style>:root{--accent:#252529;--ink:#1c1c20;--line:#e5e7e6;--mute:#66666e;--paper:#f8f8fa;--red:#df5a49;--tint:#f1f1f4;--cream:#ffffff}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter, "Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere}
@@ -93,21 +93,33 @@ footer{font-size:13px;color:var(--mute);margin:44px 0;padding:20px 0;border-top:
 #asof{display:block}
 .split{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
 .split #cards{grid-template-columns:1fr}
-#map{height:min(68vh,670px);position:sticky;top:94px;border-radius:20px;overflow:hidden;border:1px solid #d2cbbe;background-color:#efede3;background-image:linear-gradient(#d9d6cf 1px,transparent 1px),linear-gradient(90deg,#d9d6cf 1px,transparent 1px);background-size:36px 36px;touch-action:none;cursor:grab}
+#map{height:min(68vh,670px);position:sticky;top:94px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background-color:#f4f4f6;background-image:linear-gradient(#e9e9ed 1px,transparent 1px),linear-gradient(90deg,#e9e9ed 1px,transparent 1px);background-size:36px 36px;touch-action:none;cursor:grab;user-select:none}
+.geography{position:absolute;inset:0;isolation:isolate}
+#map.moving{cursor:grabbing}
+.moving .geography{will-change:transform}
 #map small,#map aside,#selected{position:absolute;z-index:2}
-#map small{top:14px;left:14px;background:#fffffff0;padding:6px 10px;border-radius:7px;font-size:12px;max-width:70%;pointer-events:none}
-#map aside{right:10px;top:10px;display:grid;gap:4px}
-#map aside button{padding:8px;font-size:14px}
-#selected{bottom:25px;left:5%;width:90%;text-align:center;max-height:40%;overflow:auto;touch-action:pan-y}
-#selected a{display:block;background:white;padding:14px;border-radius:14px;font-weight:bold}
-.pin{position:absolute;transform:translate(-50%,-50%);background:#d7441d;border:2px solid white;box-shadow:0 4px 10px #25423440;border-radius:50% 50% 50% 8px;width:38px;height:38px;padding:0}
-.pin.cluster{border-radius:50%;background:var(--accent)}
-.pin:hover,.pin:focus{z-index:1}
+#map small{top:13px;left:12px;background:#fffffff5;padding:6px 10px;border-radius:20px;font-size:12px;max-width:68%;pointer-events:none;box-shadow:0 2px 8px #16152210}
+#map aside{right:12px;top:12px;display:grid;justify-items:end;gap:3px;pointer-events:none}
+#map aside button{background:white;color:var(--ink);padding:0;width:42px;height:42px;font:600 22px Arial,sans-serif;box-shadow:0 2px 10px #2524311a;pointer-events:auto}
+#map aside button:first-child{border-radius:13px 13px 6px 6px}
+#map aside button:nth-child(2){border-radius:6px 6px 13px 13px}
+#map aside button:nth-child(n+3){font:700 13px system-ui;margin-top:5px;height:38px;border-radius:12px}
+#map aside button:disabled{color:#aaa}
+#map aside .map-style{width:auto;padding-inline:10px}
+#selected{bottom:26px;left:5%;width:90%;text-align:center;max-height:40%;overflow:auto;touch-action:pan-y;border-radius:14px;box-shadow:0 4px 18px #20202024}
+#selected a{display:block;background:white;padding:14px;font-weight:bold}
+.pin{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);background:#eb5946;border:2px solid white;box-shadow:0 3px 8px #49282442;border-radius:50%;width:37px;height:37px;padding:0}
+.pin svg{width:23px;pointer-events:none}
+.pin.cluster{background:#343339;box-shadow:0 0 0 5px #34333920,0 3px 9px #0002;font-size:14px}
+.pin.dense{width:44px;height:44px;font-size:13px;font-variant-numeric:tabular-nums}
+.pin.chosen,.pin:hover,.pin:focus{z-index:1;background:#ce3827;box-shadow:0 0 0 6px #ff705c45}
 .tiles img,.tiles span,.osm{position:absolute}
-.tiles{pointer-events:none}
+.tiles{pointer-events:none;position:absolute;inset:0}
 .tiles img{width:256px;height:256px}
-.tiles span{transform:translateX(-50%);background:#fff9;padding:2px;font-size:11px}
-.osm{bottom:0;right:0;z-index:4;background:white;font-size:11px;padding:2px 4px}
+#map:not(.original) .tiles img{filter:saturate(.48) brightness(1.045) contrast(.95)}
+.tiles span{transform:translateX(-50%);background:#fffc;padding:2px 5px;font-size:11px;border-radius:5px;white-space:nowrap}
+.osm{bottom:0;right:0;z-index:4;background:white;font-size:11px;padding:2px 8px}
+
 @media(max-width:980px){
  #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
  nav a{padding:9px 10px}
@@ -476,29 +488,93 @@ class Plot {
     zoom = 12;
     fit = true;
     scale() { return 256 * 2 ** this.zoom; }
+    original = false;
+    resetGesture = () => { };
     constructor(node, redraw) {
         this.node = node;
         this.redraw = redraw;
-        let start = null;
-        node.onpointerdown = e => {
-            if (!e.isPrimary || e.target.closest('button,a,#selected'))
-                return;
-            start = [e.clientX, e.clientY, ...this.focus];
-            node.setPointerCapture(e.pointerId);
+        const fingers = new Map();
+        let base = [];
+        let last = [];
+        let delta = 0, previous = 0, blockedUntil = 0;
+        const center = () => {
+            const rect = node.getBoundingClientRect();
+            return [rect.left + rect.width / 2, rect.top + rect.height / 2];
         };
-        node.onpointerup = e => {
-            if (!start || !e.isPrimary)
-                return;
-            const dx = e.clientX - start[0], dy = e.clientY - start[1];
-            const [x, y] = start.slice(2);
-            start = null;
-            if (Math.hypot(dx, dy) < 4)
-                return;
+        const measure = () => {
+            const [a, b] = Array.from(fingers.values());
+            if (!b)
+                return [a[0], a[1], 0];
+            return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.max(1, Math.hypot(a[0] - b[0], a[1] - b[1]))];
+        };
+        // Keep the projected point beneath the pointer (or pinch midpoint) fixed.
+        const move = (from, to, steps) => {
+            const c = center(), before = this.scale();
+            this.zoom = Math.max(3, Math.min(19, this.zoom + steps));
             this.fit = false;
-            this.focus = [x - dx / this.scale(), y - dy / this.scale()];
+            this.focus = this.focus.map((v, i) => Math.max(0, Math.min(1, v + (from[i] - c[i]) / before - (to[i] - c[i]) / this.scale())));
             redraw();
         };
-        node.onpointercancel = () => { start = null; };
+        node.addEventListener('wheel', e => {
+            if (!e.deltaY || e.ctrlKey || e.metaKey || e.shiftKey || fingers.size ||
+                e.target.closest('#selected'))
+                return;
+            e.preventDefault();
+            const now = performance.now();
+            if (now < blockedUntil)
+                return;
+            if (now - previous > 180 || delta * e.deltaY < 0)
+                delta = 0;
+            previous = now;
+            delta += e.deltaY * (e.deltaMode === 1 ? 24 : e.deltaMode === 2 ? node.clientHeight : 1);
+            if (Math.abs(delta) < 40)
+                return;
+            const step = -Math.sign(delta), point = [e.clientX, e.clientY];
+            delta = 0;
+            if (this.zoom + step < 3 || this.zoom + step > 19)
+                return;
+            blockedUntil = now + 105;
+            move(point, point, step);
+        }, { passive: false });
+        this.resetGesture = () => {
+            fingers.clear();
+            node.classList.remove('moving');
+        };
+        node.onpointerdown = e => {
+            if (e.button !== 0 || fingers.size >= 2 || e.target.closest('aside,a,#selected'))
+                return;
+            fingers.set(e.pointerId, [e.clientX, e.clientY]);
+            // Capture on the pin itself to preserve a stationary tap.
+            const target = e.target;
+            target.setPointerCapture(e.pointerId);
+            base = last = measure();
+        };
+        const scaleDelta = () => base[2] ? Math.log2(last[2] / base[2]) : 0;
+        node.onpointermove = e => {
+            if (!fingers.has(e.pointerId))
+                return;
+            fingers.set(e.pointerId, [e.clientX, e.clientY]);
+            last = measure();
+            const dx = last[0] - base[0], dy = last[1] - base[1];
+            if (!base[2] && Math.hypot(dx, dy) < 4 && !node.classList.contains('moving'))
+                return;
+            const c = center(), layer = node.querySelector('.geography');
+            const factor = 2 ** Math.max(3 - this.zoom, Math.min(19 - this.zoom, scaleDelta()));
+            layer.style.transformOrigin = (base[0] - c[0] + node.clientWidth / 2) + 'px ' + (base[1] - c[1] + node.clientHeight / 2) + 'px';
+            layer.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + factor + ')';
+            node.classList.add('moving');
+        };
+        const finish = (e) => {
+            if (!fingers.has(e.pointerId))
+                return;
+            const changed = node.classList.contains('moving') || fingers.size === 2;
+            const steps = Math.round(scaleDelta());
+            const start = base, end = last;
+            this.resetGesture();
+            if (changed)
+                move(start, end, steps);
+        };
+        node.onpointerup = node.onpointercancel = node.onlostpointercapture = finish;
         new ResizeObserver(() => { if (node.clientWidth && !node.hidden)
             redraw(); }).observe(node);
     }
@@ -512,6 +588,7 @@ class Plot {
         }
     }
     draw(all) {
+        this.resetGesture();
         const n = this.node, w = n.clientWidth, h = n.clientHeight;
         const pts = all.filter(valid);
         if (this.fit && pts.length) {
@@ -525,7 +602,10 @@ class Plot {
             this.zoom = Math.max(3, Math.min(17, Math.floor(Math.log2(Math.min(...size)))));
         }
         const scale = this.scale(), x0 = this.focus[0] * scale - w / 2, y0 = this.focus[1] * scale - h / 2;
-        n.innerHTML = '<div class="tiles"></div><small>드래그로 이동 · 숫자는 위치별 식당 수</small><aside></aside><div id="selected"></div><a class="osm" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>';
+        n.dataset.zoom = String(this.zoom);
+        n.classList.toggle('original', this.original);
+        n.innerHTML = '<div class="geography"><div class="tiles"></div></div><small>휠·두 손가락으로 확대 및 축소</small><aside></aside><div id="selected"></div><a class="osm" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>';
+        const layer = n.querySelector('.geography');
         const panel = n.querySelector('#selected');
         const tiles = n.querySelector('.tiles');
         const groups = new Map();
@@ -543,13 +623,36 @@ class Plot {
             groups.set(key, g);
             return true;
         });
+        // Grid neighbours can still overlap at a cell boundary. Compare their
+        // actual screen centroids, repeating only when the merged centre moves.
+        for (const [key, g] of groups) {
+            let merged = true;
+            while (merged) {
+                merged = false;
+                for (const [other, h] of groups) {
+                    if (other === key)
+                        continue;
+                    const dx = g.x / g.list.length - h.x / h.list.length;
+                    const dy = g.y / g.list.length - h.y / h.list.length;
+                    if (dx * dx + dy * dy >= 46 * 46)
+                        continue;
+                    g.x += h.x;
+                    g.y += h.y;
+                    g.list.push(...h.list);
+                    groups.delete(other);
+                    merged = true;
+                }
+            }
+        }
         let failed = false;
         const fallback = () => {
-            if (failed)
+            if (failed || !n.contains(tiles))
                 return;
             failed = true;
-            n.querySelector('small').textContent = '도로 지도 연결 실패 · 좌표와 주소 표시 중';
+            n.querySelector('small').textContent = '도로 지도 연결 실패 · 좌표만 표시';
             for (const g of groups.values()) {
+                if (g.list.length > 1)
+                    continue;
                 const road = g.list[0].address?.split('원주시 ')[1]?.split(' ')[0];
                 if (!road)
                     continue;
@@ -580,6 +683,8 @@ class Plot {
         for (const label of ['+', '−', '전체']) {
             const b = document.createElement('button');
             b.textContent = label;
+            b.setAttribute('aria-label', label === '+' ? '확대' : label === '−' ? '축소' : '전체 보기');
+            b.disabled = (this.zoom === 19 && label === '+') || (this.zoom === 3 && label === '−');
             b.onclick = () => {
                 if (label === '전체')
                     this.center(all);
@@ -591,12 +696,25 @@ class Plot {
             };
             n.querySelector('aside').append(b);
         }
+        const style = document.createElement('button');
+        const switchStyle = () => {
+            n.classList.toggle('original', this.original);
+            style.textContent = this.original ? '원본 지도' : '밝은 지도';
+            style.setAttribute('aria-label', this.original ? '밝은 지도로 전환' : '원본 지도로 전환');
+        };
+        style.className = 'map-style';
+        style.onclick = () => { this.original = !this.original; switchStyle(); };
+        switchStyle();
+        n.querySelector('aside').append(style);
         for (const { x, y, list } of groups.values()) {
             const b = document.createElement('button'), count = list.length;
-            b.className = count > 1 ? 'pin cluster' : 'pin';
+            b.className = count >= 1000 ? 'pin cluster dense' : count > 1 ? 'pin cluster' : 'pin';
             b.style.left = x / count + 'px';
             b.style.top = y / count + 'px';
-            b.textContent = count > 1 ? String(count) : '●';
+            if (count > 1)
+                b.textContent = String(count);
+            else
+                b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4v5q0 4 3 4t3-4V4M8 4v16M18 20V4q-4 3-4 9h4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
             b.title = count > 1 ? count + '곳 확대' : list[0].restaurant_name;
             b.setAttribute('aria-label', b.title);
             b.onclick = () => {
@@ -607,6 +725,8 @@ class Plot {
                     this.redraw();
                     return;
                 }
+                layer.querySelector('.chosen')?.classList.remove('chosen');
+                b.classList.add('chosen');
                 panel.replaceChildren(...list.map(p => {
                     const a = document.createElement('a');
                     a.textContent = p.restaurant_name + ' · 상세 보기 →';
@@ -616,7 +736,7 @@ class Plot {
                 const ids = new Set(list.map(p => p.restaurant_uid));
                 document.querySelectorAll('.card').forEach(c => c.classList.toggle('active', ids.has(c.dataset.id)));
             };
-            n.append(b);
+            layer.append(b);
         }
         return visible;
     }
