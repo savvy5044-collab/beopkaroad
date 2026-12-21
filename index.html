@@ -1,173 +1,196 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>법카로드 · 지역 식당 탐색</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://tile.openstreetmap.org; style-src 'unsafe-inline'; script-src 'sha256-12H0TKzipSE7a7eJweyUTKyUnf31Xj/AksfOuFdntkU='; base-uri 'none'; form-action 'none'"><style>*{box-sizing:border-box} [hidden]{display:none!important}
-:root{--ink:#193b34;--rust:#bd4222;--line:#dce1d9;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:#faf9f4;letter-spacing:-.03em;word-break:keep-all}
-body,h1,h2,h3,p{margin:0}button,select,input{font:inherit;color:inherit;border:1px solid var(--line);background:white;padding:10px 14px;border-radius:10px;min-width:0}button,a,select{cursor:pointer}button{background:var(--ink);color:white;font-weight:700}button:hover{background:#31665c}a{text-decoration:none;color:inherit}
-header{background:white;border-bottom:1px solid var(--line)}main,.bar{width:min(1140px,92%);margin:auto}.row,.bar,.logo,nav,.search,#intro,.metrics{display:flex;align-items:center;justify-content:space-between}.bar{height:78px}.logo{font-size:25px;font-weight:900;letter-spacing:-1.7px;gap:6px}nav{gap:32px;font-weight:600;color:#61716c}nav a{padding:10px 0}nav .active{color:var(--rust);box-shadow:0 2px var(--rust)}
-#notice:not(:empty){text-align:center;background:#fff0d9;color:#854017;font-weight:650;padding:8px;margin:16px auto 0;border-radius:10px;font-size:14px}
-#intro{background:#17493e;color:white;border-radius:24px;margin:22px 0 18px;padding:28px 5%;min-height:220px;overflow:hidden;position:relative}#intro img{width:38%;position:absolute;right:0;top:50%;transform:translateY(-50%)}#intro div{position:relative;z-index:1}
-#intro small{color:#ffca90;font-size:16px}h1{font-size:clamp(26px,3.45vw,44px);letter-spacing:-.065em;line-height:1.3;margin:10px 0}#intro p{color:#d2e4d9}
-.search{gap:10px;border:1px solid var(--line);border-radius:16px;background:white;padding:9px;box-shadow:0 5px 18px #18352a07}
-.search input{flex:1;border:none;border-radius:0;border-left:1px solid var(--line)}.search select{border:none;font-weight:700}#filter{padding-inline:24px}
-#intro[hidden]+#explore{margin-top:24px}#filters{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:16px 0}label{font-size:14px;flex:1}label select{display:block;width:100%;margin-top:4px}#explore>.row{margin:26px 0 16px}#sort{background:transparent;border:none;font-size:15px}h2{font-size:22px;letter-spacing:-.05em}
-#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-content:start}.card,#page,.empty{background:white;border:1px solid var(--line);border-radius:19px;padding:23px}.card:hover,.card.active{border-color:#448473;box-shadow:0 4px 15px #2343300c}.card small,small{font-size:14px;color:#557268;font-weight:650}.card b{background:#ffefe5;color:#b34121;border-radius:20px;padding:5px 11px;font-size:14px}h3{font-size:23px;margin:8px 0 3px}h3 span{font-size:17px;color:#90a19b}.card p,.last,footer{font-size:14px;color:#63736e}.metrics{padding:15px 0;margin:16px 0 12px;border-block:1px solid #e8ebe6;text-align:center;font-size:13px;color:#596963}.metrics div{flex:1}.metrics div+div{border-left:1px solid #e8ebe6}strong{display:block;color:var(--ink);font-size:17px;white-space:nowrap}
-.empty{grid-column:1/-1;text-align:center;padding:54px 20px}.empty p{margin:12px 0 20px}.empty a,#page a{color:var(--rust);font-weight:bold}
-#page{max-width:795px;margin:30px auto;padding:5%}#page h1,#page h2{margin:30px 0 12px}#page p{line-height:1.9;margin-bottom:15px}footer{padding:30px 0;line-height:1.8}footer span{display:block}
-.split{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}.split #cards{grid-template-columns:1fr}#map{height:min(65vh,640px);position:sticky;top:12px;border-radius:18px;overflow:hidden;border:1px solid #bfd0c4;background-color:#e0eee3;background-image:linear-gradient(#c8dccb 1px,transparent 1px),linear-gradient(90deg,#c8dccb 1px,transparent 1px);background-size:36px 36px;touch-action:none;cursor:grab}
-#map small,#map aside,#selected{position:absolute;z-index:2}#map small{top:15px;left:15px;background:#ffffffdc;padding:5px 9px;border-radius:7px}#map aside{right:10px;top:10px;display:grid;gap:4px}#map aside button{padding:8px;font-size:14px}#selected{bottom:15px;left:5%;width:90%;text-align:center}#selected a{display:block;background:white;padding:14px;border-radius:14px;font-weight:bold}.pin{position:absolute;transform:translate(-50%,-50%);background:var(--rust);border:2px solid white;box-shadow:0 4px 10px #25423440;border-radius:50% 50% 50% 8px;width:38px;height:38px;padding:0}
-@media(max-width:980px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}#intro img{width:34%}.split{grid-template-columns:1fr 1fr}}
-@media(max-width:750px){.bar{height:62px}.logo{font-size:19px}.logo svg{width:27px}nav{font-size:13px;gap:13px}#intro{min-height:175px;padding:20px;margin:14px 0}#intro img{width:40%;right:-7%}#intro div{max-width:73%}#intro small{font-size:12px}#intro p{font-size:13px}h1{font-size:25px}#notice:not(:empty){font-size:12px;margin-top:10px}.search{gap:2px;padding:6px}.search>*{font-size:14px;padding:9px 5px}#filter{padding-inline:11px}#filters{display:grid;grid-template-columns:1fr 1fr}.split,#cards{grid-template-columns:1fr}.split #map{position:relative;top:0;height:335px}.card{padding:18px}#explore>.row{margin:14px 0 8px}h2{font-size:19px}strong{font-size:16px}.metrics{font-size:12px}#page{margin:16px 0}footer{font-size:12px}}
-@media(max-width:375px){.bar{flex-wrap:wrap;height:auto;gap:6px;padding:8px 0}nav{width:100%}#intro img{opacity:.45}.search{flex-wrap:wrap}#filter{font-size:12px}}
-#tiers{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-#tiers button{font-size:14px;padding:7px 12px;background:white;color:var(--ink)}
-#tiers [aria-pressed=true]{color:white;background:var(--ink)}
-.group{grid-column:1/-1;font-size:16px;margin:8px 0}
-.card h3,.card p,#page{overflow-wrap:anywhere}
-#manage{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0}
-summary{cursor:pointer}
-@media(max-width:750px){#tiers button{font-size:12px;padding:7px}#tiers{gap:4px}}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>법카로드 · 지역 식당 탐색</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://tile.openstreetmap.org; style-src 'unsafe-inline'; script-src 'sha256-1AWE7LVgX4mYTzfApc5Yx8ejBJh2eZlQ93S3jWBaTYw='; base-uri 'none'; form-action 'none'"><style>:root{--blue:#2148ce;--ink:#132345;--line:#dcdedc;--mute:#59647a;--paper:#f8f7f2;--red:#fa5c31;--ice:#edf2ff;--cream:#fff4d5}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;letter-spacing:-.028em;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}
+button,input,select{min-width:0;font:inherit;color:inherit;letter-spacing:inherit;background:white;border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+button,select,summary{cursor:pointer}
+button{background:var(--blue);border-color:transparent;color:white;font-weight:700}
+button:hover{filter:brightness(.92)}
+:focus-visible{outline:3px solid #ed8232;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.052em;line-height:1.25}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.bar,main{width:min(1160px,92%);margin:auto}
+.bar,.logo,nav,nav a,.row,.search,.tools,.dayline,.provider,.edition{display:flex;align-items:center}
+.bar,.row,.dayline,.edition{justify-content:space-between}
+.bar{height:78px}
+.logo{font-size:24px;font-weight:950;letter-spacing:-.08em;gap:7px}
+.logo svg{width:34px}
+nav{gap:6px}
+nav a{gap:7px;padding:10px 17px;font-size:15px;color:var(--mute);font-weight:650;border-radius:30px}
+nav svg,.search svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav a:not(.active):hover{background:#e8e9ea}
+nav .active{color:white;background:var(--ink)}
+#lock{background:none;border:1px solid #c7cbd1;color:var(--ink);padding:7px 17px;border-radius:30px;font-size:14px}
+#intro,.jacket{color:white;background:var(--blue);position:relative;overflow:hidden}
+#intro{margin:26px auto 20px;border-radius:26px;padding:32px 5%}
+#intro div{position:relative;z-index:1;width:63%}
+.eyebrow,.edition{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.14em;color:var(--cream)}
+#intro h1{font-size:clamp(32px,4vw,56px);margin:10px 0 8px;letter-spacing:-.07em}
+#summary{color:#ebefff;font-size:16px}
+#intro img{position:absolute;right:1%;width:45%;height:100%;top:0}
+.go{display:inline-block;font-size:14px;font-weight:800;color:var(--ink);background:var(--cream);padding:10px 19px;border-radius:24px;margin-top:22px}
+.go:hover{background:white}
+#explore{display:flex;flex-direction:column}
+#intro[hidden]+#explore{margin-top:24px}
+.search{order:-2;border-radius:18px;gap:12px;background:white;padding:9px 11px 9px 22px;border:1px solid #cdd1db;box-shadow:0 3px 7px #13234506}
+.search:focus-within{border-color:var(--blue)}
+.search svg{width:23px;color:var(--blue);flex:none}
+.search input,.search select{border:none;padding:9px 4px;outline:none}
+.search input{flex:1;font-size:17px}
+.search select{order:1;max-width:23%;font-size:15px}
+#filter{order:2;background:var(--ink);min-width:80px}
+#filter[aria-expanded=true]{background:var(--blue)}
+#tiers{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 0}
+#tiers button{padding:9px 16px;border:1px solid var(--line);border-radius:40px;background:white;color:var(--mute);font-size:14px}
+#tiers button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+#tiers:not(.expanded) #extra~button{display:none}
+#tiers #extra{background:transparent;border-style:dashed}
+#filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));align-items:end;padding:20px;background:white;border-radius:16px;gap:12px;margin-top:12px}
+label{font-size:14px;font-weight:700;display:block}
+label select,label input:not([type=checkbox]){display:block;width:100%;margin-top:6px;font-weight:400}
+#filters button{font-size:14px}
+#explore>.row{margin:26px 0 14px;gap:8px}
+#count{font-size:23px}
+#sort{font-weight:650;font-size:15px;background:transparent;border:0;padding:8px 2px}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-content:start}
+.card,.empty{background:white;border:1px solid var(--line);border-radius:19px;padding:21px;min-width:0}
+.card{display:flex;flex-direction:column;transition:transform .18s,border-color .18s,box-shadow .18s}
+@media(hover:hover){.card:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 9px 24px #172e6412}}
+.card small{font-size:14px;font-weight:750;color:var(--mute)}
+.card b{background:#f1f1ee;color:var(--mute);font-size:12px;border-radius:7px;padding:5px 9px}
+.card[data-match=yes] b{background:var(--ice);color:#2043af}
+.card h3{font-size:24px;margin:14px 0 4px;font-weight:850}
+.card h3 span{float:right;color:var(--blue);font-weight:400}
+.card p,.subline,.last{color:var(--mute);font-size:14px}
+.card p{padding-bottom:16px}
+.dayline{margin-top:auto;padding-top:10px;border-top:1px dashed #d6dbe2;font-weight:700;font-size:14px}
+.dayline strong{color:var(--blue);font-size:27px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.dayline em{font-size:15px;font-style:normal}
+.track{background:#eef1fa;height:4px;border-radius:4px;margin:3px 0 9px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--blue)}
+.last{font-size:13px;margin-top:4px}
+.group,.empty{grid-column:1/-1}
+.group{margin:16px 0}
+.empty{text-align:center;padding:44px 16px}
+.empty p{margin:15px 0}
+.empty a,.back,#page a{color:var(--blue);font-weight:700}
+#ranking-note{margin-top:16px;font-size:14px;color:var(--mute);padding-left:13px;border-left:4px solid var(--red)}
+.ranknum{display:inline-block;background:var(--ink);padding:5px 10px;font-weight:850;color:white;border-radius:8px;margin-right:10px}
+.ranknum[data-top=true]{background:#ffcf61;color:var(--ink)}
+#cards.ranklist .card:has(.ranknum[data-top=true]){border:2px solid var(--blue);background:linear-gradient(#edf2ff,white 68%)}
+#page{max-width:830px;background:white;margin:32px auto;border-radius:22px;padding:clamp(20px,5vw,60px);border:1px solid var(--line)}
+#page h1{font-size:clamp(30px,4vw,46px);margin:28px 0 10px}
+#page h2{font-size:22px;margin:32px 0 10px}
+#page p{margin:9px 0 16px;color:var(--mute);line-height:1.8}
+#page p:empty{display:none}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:18px 0}
+.metrics div{background:var(--ice);border-radius:12px;padding:15px;color:var(--blue);font-size:14px}
+.metrics strong{display:block;font-size:clamp(16px,2vw,23px)}
+.tools,.provider{gap:10px;flex-wrap:wrap}
+#copy,#undo-proof{background:var(--ice);color:var(--blue)}
+#undo-proof{font-size:13px}
+.provider{border-top:1px solid var(--line);padding:14px 0;font-size:15px}
+.provider strong{margin-right:auto}
+.provider a:last-child{border-radius:10px;background:var(--ice);padding:8px 12px}
+details{margin:14px 0;border:1px solid var(--line);padding:16px;border-radius:15px}
+summary{font-weight:750}
+#page form{display:grid;gap:14px;margin-top:14px}
+footer{font-size:13px;color:var(--mute);margin:44px 0;padding:20px 0;border-top:1px solid var(--line)}
+#notice{font-weight:700}
+#asof{display:block}
+.split{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
+.split #cards{grid-template-columns:1fr}
+#map{height:min(68vh,670px);position:sticky;top:94px;border-radius:20px;overflow:hidden;border:1px solid #c9d4ea;background-color:#eef2fb;background-image:linear-gradient(#d4def1 1px,transparent 1px),linear-gradient(90deg,#d4def1 1px,transparent 1px);background-size:36px 36px;touch-action:none;cursor:grab}
+#map small,#map aside,#selected{position:absolute;z-index:2}
+#map small{top:14px;left:14px;background:#fffffff0;padding:6px 10px;border-radius:7px;font-size:12px;max-width:70%;pointer-events:none}
+#map aside{right:10px;top:10px;display:grid;gap:4px}
+#map aside button{padding:8px;font-size:14px}
+#selected{bottom:25px;left:5%;width:90%;text-align:center;max-height:40%;overflow:auto;touch-action:pan-y}
+#selected a{display:block;background:white;padding:14px;border-radius:14px;font-weight:bold}
+.pin{position:absolute;transform:translate(-50%,-50%);background:#d7441d;border:2px solid white;box-shadow:0 4px 10px #25423440;border-radius:50% 50% 50% 8px;width:38px;height:38px;padding:0}
+.pin.cluster{border-radius:50%;background:var(--blue)}
+.pin:hover,.pin:focus{z-index:1}
 .tiles img,.tiles span,.osm{position:absolute}
 .tiles{pointer-events:none}
 .tiles img{width:256px;height:256px}
 .tiles span{transform:translateX(-50%);background:#fff9;padding:2px;font-size:11px}
-.osm{bottom:0;right:0;z-index:4;background:white;color:#184739;font-size:11px;padding:2px 4px}
-#selected{bottom:25px;max-height:40%;overflow:auto;touch-action:pan-y}
-.pin.cluster{border-radius:50%;background:#155345}
-.pin:hover,.pin:focus{z-index:1}
-#map small{font-size:12px;max-width:70%;pointer-events:none}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
-#page .tools a,.tools button{margin:0;padding:10px 14px;background:#e9f4ec;color:#134d3e;border-radius:10px;font-size:14px;font-weight:700}
-#star{color:#a03911;background:#ffeedb}
-#ranking-note{padding:16px;border-radius:14px;background:#e6efe6;margin-bottom:18px;line-height:1.7;font-size:14px}
-.ranknum{display:inline-block;background:var(--ink);color:white;padding:5px 10px;border-radius:20px;margin-right:9px}
-.ranklist .card:nth-child(-n+3) .ranknum{background:var(--rust)}
-@media(max-width:800px){.bar{flex-wrap:wrap;height:auto;padding:10px 0;gap:6px}nav{width:100%;justify-content:space-between;gap:4px;font-size:13px}.bar .logo{width:100%}nav a{padding:5px 0}}
-:root{--ink:#103c37;--rust:#bd4721;--line:#dfe6e0;--lime:#d6fb83;background:#f5f7f3;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
-:focus-visible{outline:3px solid #dc672d;outline-offset:3px}
-header{position:sticky;top:0;z-index:7}
-.bar{height:68px}
-nav a{display:flex;align-items:center;gap:7px;min-height:44px}
-nav svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linejoin:round;stroke-linecap:round}
-nav .active{color:#146654;box-shadow:0 3px #146654}
-#intro{background:linear-gradient(105deg,#0c3532,#103c37 60%);padding:24px 4%;border-radius:24px;margin:22px 0 18px;min-height:220px}
-#intro h1{font-size:clamp(30px,3vw,40px);line-height:1.14;margin:10px 0 12px;letter-spacing:-.055em;font-weight:850}
-#intro img{width:49%;bottom:0;top:auto;transform:none}
-#intro small{color:var(--lime);font-size:14px}
-#intro p{font-size:15px}
-.search{padding:6px 8px;border-radius:15px;border-color:#c7d6ce;box-shadow:0 3px 8px #163d3110;margin-bottom:10px}
-#explore{display:flex;flex-direction:column}
-#tiers{order:-1;margin-bottom:12px;gap:8px}
-#tiers button{border-radius:24px;min-height:42px;font-weight:650;padding-inline:17px}
-#tiers button[aria-pressed=true]{background:#103c37;color:#fff}
-#tiers button:hover{border-color:#156b54}
-#filter,#sort,select,input{min-height:44px}
-#filter[aria-expanded=true]{background:var(--lime);color:var(--ink)}
-#sort{font-weight:700}
-#explore>.row{margin:6px 0 10px}
-#cards{gap:15px}
-.card{border-radius:18px;padding:20px 22px;box-shadow:0 3px 6px #23433004;transition:box-shadow .16s,border-color .16s}
-.card:hover{box-shadow:0 7px 22px #123d3010;border-color:#25876b}
-.card h3{font-weight:800;font-size:22px;letter-spacing:-.045em;margin:13px 0 2px}
-.card h3 span{float:right}
-.card b{background:#edf4f0;color:#3b665c;font-size:12px}
-.ranknum,.ranklist .card:nth-child(-n+3) .ranknum{background:#eaf0eb;color:var(--ink);min-width:46px;text-align:center;font-weight:800}
-.card .ranknum[data-top=true],.ranklist .card .ranknum[data-top=true]{background:var(--lime);color:#173d30}
-.dayline,.subline{display:flex;justify-content:space-between;align-items:baseline}
-.dayline{font-size:14px;font-weight:650;margin:12px 0 4px}
-.dayline strong{font-size:28px;line-height:1.2;letter-spacing:-1px}
-.dayline em{font-size:15px;font-style:normal}
-.track{height:6px;border-radius:10px;background:#edf1ee;overflow:hidden}
-.track i{display:block;height:100%;border-radius:10px;background:#19826a}
-.subline{margin:12px 0 4px;font-size:14px;font-weight:600}
-.last{font-size:13px}
-#notice:not(:empty){margin:0 0 12px;background:none;color:#556860;text-align:left;padding:0}
-#map{top:82px}
-#page .tools a,#page button{min-height:44px}
-#page{padding:clamp(18px,4vw,45px)}
-body #unlock{padding:0 28px 22px;margin:8vh auto;overflow:hidden;box-shadow:0 18px 60px #0f342817}
-body #unlock .cover{margin:0 -28px 22px;width:calc(100% + 56px);display:block;background:var(--ink);height:175px;object-fit:contain}
-body #unlock strong{font-size:17px;color:#0c6853}
-body #unlock h1{font-size:31px}
-body #unlock input,body #unlock button{height:50px}
-body #unlock p{font-size:14px;color:#506761}
-body #lock{min-height:40px;padding:8px 14px}
-@media(max-width:800px){
- body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
- .bar{height:54px;padding:4px 0;flex-wrap:nowrap}
- .bar .logo{width:auto}
- nav{position:fixed;bottom:0;left:0;background:white;z-index:10;border-top:1px solid var(--line);padding:4px 8px calc(4px + env(safe-area-inset-bottom));gap:0}
- nav a{flex:1;flex-direction:column;gap:3px;justify-content:center;min-height:54px;font-size:12px}
- nav .active{box-shadow:none;background:#eaf4e7;border-radius:14px}
- #intro{padding:18px;min-height:157px;margin:12px 0;border-radius:17px}
- #intro div{max-width:100%;width:100%}
- #intro h1{font-size:clamp(21px,5.9vw,31px);line-height:1.22;margin:8px 0 9px}
- #intro img{width:56%;right:-7%;bottom:20%;opacity:1}
- #intro p{font-size:12px;letter-spacing:-.04em}
- #intro small{font-size:12px}
- #tiers{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px 0;margin-bottom:7px}
- #tiers button{white-space:nowrap;padding:7px 12px;font-size:13px}
- .search{gap:2px;padding:4px;flex-wrap:nowrap;position:sticky;top:54px;z-index:4}
- .search select{width:80px}.search input{font-size:15px;padding:5px 8px}
- #filter{padding:6px 10px}
- #explore>.row{margin:0 0 6px}
- #cards{gap:11px}
+.osm{bottom:0;right:0;z-index:4;background:white;font-size:11px;padding:2px 4px}
+body:has(#unlock){display:grid;min-height:100svh;place-items:center;background-color:#eeede6;background-image:radial-gradient(#1b336617 1px, transparent 1px);background-size:18px 18px}
+#unlock{width:min(94%,990px);display:grid;grid-template-columns:1.06fr 1fr;margin:30px auto;background:white;border-radius:30px;overflow:hidden;box-shadow:0 24px 60px #1627541a}
+.jacket{display:flex;flex-direction:column;justify-content:space-between;padding:36px 34px}
+.jacket img{width:118%;margin-left:-9%}
+.edition{font-size:12px;letter-spacing:.04em;gap:16px}
+.edition i{flex:1;border-top:1px solid #ffffff80}
+.key{padding:54px 12%;align-self:center}
+.key h1{font-size:clamp(36px,4vw,52px);line-height:1.16;letter-spacing:-.07em;margin:52px 0 14px}
+.key h1 span{color:var(--red)}
+.key p{font-size:15px;color:var(--mute)}
+.key label{margin:32px 0 7px}
+.key input,.key button{width:100%;padding:15px}
+.key button{margin-top:12px}
+#message{color:#ba3711;min-height:24px;margin-top:6px}
+@media(max-width:980px){
+ #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav a{padding:9px 10px}
+ .split{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+ .bar{height:58px}
+ .logo{font-size:21px}.logo svg{width:28px}
+ nav{position:fixed;bottom:0;left:0;right:0;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:white;border-top:1px solid var(--line);gap:0}
+ nav a{flex:1;flex-direction:column;font-size:12px;gap:2px;border-radius:12px;padding:6px 0}
+ nav .active{color:var(--blue);background:var(--ice)}
+ nav svg{width:22px}
+ #intro{margin:14px 0;padding:20px;border-radius:19px}
+ #intro div{width:65%}
+ #intro h1{font-size:clamp(22px,5.9vw,34px);margin:6px 0}
+ #intro img{width:48%;right:-4%;top:0;height:100%}
+ #summary{font-size:12px}
+ .eyebrow{font-size:10px;letter-spacing:.08em}
+ .go{margin-top:14px;padding:7px 14px;font-size:13px}
+ .search{position:sticky;top:58px;z-index:3;gap:6px;padding:6px 7px 6px 12px;border-radius:14px}
+ .search svg{width:18px}
+ .search input{font-size:16px}
+ .search select{font-size:13px;padding-inline:0;width:74px}
+ #filter{font-size:14px;min-width:54px;padding:10px}
+ #tiers{gap:5px;margin-top:10px}
+ #tiers button{padding:9px 9px;font-size:13px}
+ #explore>.row{margin:15px 0 10px}
+ #count{font-size:18px}#sort{font-size:14px}
+ #cards,.split{grid-template-columns:1fr;gap:12px}
+ .split #map{position:relative;top:0;height:345px}
  .card{padding:16px 18px}
- .card h3{font-size:20px;margin-top:8px}
- .dayline{margin-top:8px}
- .dayline strong{font-size:24px}
- .last{font-size:12px}
- #map{top:0}
- #filters{margin-top:4px}
+ .card h3{font-size:22px;margin-top:9px}
+ .card p{padding-bottom:10px;font-size:13px}
+ .dayline{padding-top:6px}.dayline strong{font-size:24px}
+ .subline,.last{font-size:13px}
+ #page{margin:14px auto;padding:18px}
+ .metrics div{padding:10px 6px;font-size:12px;text-align:center}
+ .metrics strong{font-size:14px}
+ .provider{font-size:13px;gap:6px}.provider a:last-child{padding:9px 7px}
+ #page p,.tools{font-size:14px}
+ body:has(#unlock){padding:0}
+ #unlock{display:block;width:min(91%,440px);margin:18px auto;border-radius:24px}
+ .jacket{padding:18px 24px 0;align-items:center}
+ .jacket img{margin:0;width:100%;height:clamp(135px,24vh,220px)}
+ .edition{display:none}
+ .key{padding:22px 7% 12px}
+ .key h1{margin:18px 0 6px;font-size:28px}
+ .key h1 br{display:none}.key h1 br:after{content:' '}
+ .key p{font-size:14px}
+ .key label{margin-top:20px}
 }
-#tiers button{flex:0 0 auto}
-#tiers{scrollbar-width:thin}
-#intro img{max-height:100%;object-fit:contain;object-position:right bottom}
-@media(max-width:800px){#tiers{scrollbar-width:none}#intro img{max-height:79%}#intro p{font-size:clamp(10px,3vw,13px)}}
-#page .road{font-weight:700;margin:0 0 10px}
-.providers{border-block:1px solid var(--line);margin-bottom:12px}
-.provider{display:grid;grid-template-columns:minmax(90px,1fr) auto auto;gap:8px;align-items:center;padding:10px 0}
-.provider+.provider{border-top:1px solid var(--line)}
-.provider strong{font-size:15px}
-#page .provider a{display:flex;align-items:center;justify-content:center;padding:9px 13px;min-height:44px;background:#eff4f1;border-radius:10px;color:var(--ink);font-size:14px}
-#page .provider a:last-child{background:var(--ink);color:white}
-#page .provider a:hover{background:#216856;color:white}
-.link-editor{margin:16px 0}
-.link-editor summary{font-weight:700;padding-block:12px}
-#place-links input{display:block;width:100%;margin:4px 0 12px}
-@media(max-width:480px){.provider{gap:4px;grid-template-columns:1fr auto auto}.provider strong{font-size:13px}#page .provider a{padding:7px;font-size:12px}}
-
-/* Compact discovery */
-#intro{min-height:0;padding:18px 24px;border-radius:16px;margin:14px 0}
-#intro h1{font-size:25px;margin:0 0 5px}
-#intro p{margin:0;font-size:14px;color:#d1e9dc}
-#intro img{height:100%;width:auto;right:3%}
-#tiers{order:0;flex-wrap:wrap;gap:6px;margin:0 0 8px}
-.search{order:-1;box-shadow:none}
-#tiers:not(.expanded) #extra~button{display:none}
-#tiers button{font-size:14px;min-height:40px;padding:6px 14px}
-#tiers #extra{border-color:transparent;background:transparent;color:#49655a}
-#cards{gap:12px}
-.card{box-shadow:none;border-radius:16px;padding:17px}
-.card h3{margin:8px 0 2px}
-.card .dayline{margin:10px 0 4px}
-.dayline strong{font-size:23px}
-.card .last{margin-top:7px;padding-top:7px}
-#ranking-note{font-size:13px;line-height:1.6}
-@media(max-width:600px){
- #intro{padding:13px 16px;margin:10px 0}
- #intro h1{font-size:21px}
- #intro p{font-size:12px}
- #intro img{display:none}
- #tiers{gap:3px}
- #tiers button{padding:5px 8px;font-size:13px}
- #count{font-size:15px}
- .card{padding:14px}
-}
-#unlock{max-width:440px;width:92%;margin:12vh auto;background:white;padding:32px;border:1px solid #dfe5df;border-radius:24px}#unlock>*{margin:10px 0;width:100%}#unlock strong{color:#cf492f}#lock{padding:5px 10px;font-size:13px}</style></head><body><form id="unlock"><img class="cover" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMjQwIj4KPGRlZnM+CiA8cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjciIGhlaWdodD0iNyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMyIgY3k9IjMiIHI9IjEiIGZpbGw9IiNkOWZiYTEiIG9wYWNpdHk9Ii4yNSIvPjwvcGF0dGVybj4KIDxjbGlwUGF0aCBpZD0iYiI+PHBhdGggZD0iTTE0MCAxMzdRMTU1IDIxMiAyNTYgMjE0UTM1NSAyMTMgMzcyIDEzN1oiLz48L2NsaXBQYXRoPgo8L2RlZnM+CjxjaXJjbGUgZmlsbD0iI2Q2ZmI4MyIgY3g9IjMzOSIgY3k9IjExNyIgcj0iOTciLz4KPHBhdGggZmlsbD0iIzI4Nzc2OCIgZD0iTTQwIDE4N0wxNDMgNzRsMzkgMzMgMzEtMjIgODcgNjMgNTgtNzAgMjggMjggMzQtMzkgMTE5IDEwMnY3MUg1MloiLz4KPHBhdGggZmlsbD0iIzFhNTM0ZCIgZD0iTTAgMjA4TDExOCAxMTZsMTEyIDkwIDEzMS02MiAyOSAxMyA1My01NyA3NyA1NXY4NUgwWiIvPgo8cGF0aCBmaWxsPSJ1cmwoI2RvdHMpIiBkPSJNMjYgMTk3TDE0MyA3NGw3MiAxMDUgMjI1LTcyIDEwOSA1OHY2NEgwWiIvPgo8cGF0aCBkPSJNMzIgMTg3cTk4LTM3IDIyNiAwdDI2NC0yNHY3N0gwWiIgZmlsbD0iIzEwM2MzNyIvPgo8ZyBmaWxsPSIjZmVmOWRmIj48cGF0aCBkPSJNNzkgNTRxMyAxOCAxNyAxOC0xNCAwLTE3IDE4LTItMTgtMTctMTggMTUgMCAxNy0xOE00NDQgMjdxMiAxMiAxMiAxMi0xMCAwLTEyIDEyLTItMTItMTItMTIgMTAgMCAxMi0xMk00MDcgMTM3cTIgMTUgMTUgMTUtMTMgMC0xNSAxNS0yLTE1LTE1LTE1IDEzIDAgMTUtMTUiLz48Y2lyY2xlIGN4PSIxMTMiIGN5PSIzMSIgcj0iMyIvPjxjaXJjbGUgY3g9IjQ3MCIgY3k9Ijg3IiByPSIzIi8+PC9nPgo8ZWxsaXBzZSBjeD0iMjU1IiBjeT0iMjE5IiByeD0iMTUwIiByeT0iMTEiIGZpbGw9IiMwODI5MjUiLz4KPGcgc3Ryb2tlPSIjMDgyOTI1IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cmVjdCB4PSIyMTUiIHk9IjE5NiIgd2lkdGg9IjgyIiBoZWlnaHQ9IjIyIiByeD0iNyIgZmlsbD0iI2ZkZjNkMSIvPgo8cGF0aCBkPSJNMTQwIDEzN1ExNTUgMjEyIDI1NiAyMTRRMzU1IDIxMyAzNzIgMTM3WiIgZmlsbD0iI2ZmZjRkNCIvPgo8ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMTM2IiByeD0iMTE2IiByeT0iMzUiIGZpbGw9IiNmZmY2ZDUiLz4KPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjE0MCIgcng9IjEwNCIgcnk9IjI1IiBmaWxsPSIjZWM2MjM4Ii8+CjxnIGNsaXAtcGF0aD0idXJsKCNiKSI+PHBhdGggc3Ryb2tlPSIjMTU3NTViIiBzdHJva2Utd2lkdGg9IjEwIiBmaWxsPSJub25lIiBkPSJNMTI0IDE0NFEyNTYgMjIwIDM5MCAxNDQiLz48cGF0aCBzdHJva2U9IiNmODc1NDAiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIgZD0iTTEyNSAxNThRMjU2IDIzMCAzOTAgMTU4Ii8+PC9nPgo8ZyBmaWxsPSIjN2VjNTYxIj48cGF0aCBkPSJNMjA0IDEzOXEtMzktMy0zOC00MSAzMCAyIDM4IDQxWiIvPjxwYXRoIGQ9Ik0yMDAgMTM2cS05LTQzIDIzLTUyIDExIDMxLTIzIDUyWiIvPjwvZz4KPGVsbGlwc2UgdHJhbnNmb3JtPSJyb3RhdGUoMjMgMzE2IDEyOSkiIGN4PSIzMTYiIGN5PSIxMjkiIHJ4PSIzMCIgcnk9IjIxIiBmaWxsPSIjZmZmOGRjIi8+PGNpcmNsZSBjeD0iMzE2IiBjeT0iMTI5IiByPSIxMiIgc3Ryb2tlPSJub25lIiBmaWxsPSIjZmZhNzJmIi8+CjxwYXRoIGQ9Ik0yMDggNTVMNDE2IDdsMyA4LTIxMCA0NFpNMjEwIDY1bDIxMy0zNyAyIDgtMjE0IDMzWiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSIjZmQ4OTU0Ii8+CjwvZz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPHBhdGggZD0iTTIyNSAxMzljMjgtNDItMjMtODMgMTMtODhzLTEgNjQgMjIgODltLTIwIDNjMjQtNDktMTctOTAgMTQtOTZzMSA1NCAyNSA5MW0tODAtMXE0NSAyMyA5MSAxbS0xMDUgNXEzNyAyNiAxMzIgNiIgc3Ryb2tlPSIjZmZjYzY4IiBzdHJva2Utd2lkdGg9IjgiLz4KPHBhdGggZD0iTTE4NyA3MXEtMTQtMTAtNC0yMnQtMi0xOW0tMjAgNTNxLTE2LTktNi0xOSIgc3Ryb2tlPSIjZmZmY2U4IiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTTI5NCAxNDhsNy02bS05NSA2IDktM205OCAxMSA2LTdtLTk2IDcgNy0zIiBzdHJva2U9IiMxMTYzNGIiIHN0cm9rZS13aWR0aD0iNSIvPgo8L2c+PC9zdmc+Cg=="><strong>법카로드</strong><h1>원주, 자주 찾은 한 끼</h1><p>비밀번호를 입력해 개인 기록을 열어보세요.</p><input type="password" id="passphrase" required autocomplete="current-password" aria-label="비밀번호" placeholder="비밀번호"><button>열기</button><p id="message" role="status"></p></form><div id="site" hidden>
-<header><div class="bar"><a class="logo" href="#home"><svg viewBox="0 0 36 36" width="36" aria-hidden="true"><path fill="#db512d" d="M18 35Q3 21 3 15a15 15 0 1 1 30 0Q33 22 18 35"/><path fill="white" d="M9 14h18q-1 9-9 9t-9-9"/><path stroke="white" stroke-width="2" d="m17 12 7-7m-3 7 7-5"/></svg>법카로드</a><nav><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 .01 0M15 15l6 6"/></svg>탐색</a><a id="ranking-tab" hidden href="#ranking"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10h5v10M9 20V4h6v16M15 20v-7h5v7H4"/></svg>랭킹</a><a href="#map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-2 6 3 7-2v15l-7 2-6-3-7 2ZM9 3v15M15 6v15"/></svg>지도</a><a id="saved-tab" hidden href="#saved"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>저장</a><a href="#about"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .01 0M12 11v5M12 8h.01"/></svg>안내</a></nav><button id="lock">잠금</button></div></header>
-<main><section id="intro"><div><h1>원주 식당 찾기</h1><p id="summary">공공기관 결제 기록으로 비교하는 한 끼</p></div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMjQwIj4KPGRlZnM+CiA8cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjciIGhlaWdodD0iNyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMyIgY3k9IjMiIHI9IjEiIGZpbGw9IiNkOWZiYTEiIG9wYWNpdHk9Ii4yNSIvPjwvcGF0dGVybj4KIDxjbGlwUGF0aCBpZD0iYiI+PHBhdGggZD0iTTE0MCAxMzdRMTU1IDIxMiAyNTYgMjE0UTM1NSAyMTMgMzcyIDEzN1oiLz48L2NsaXBQYXRoPgo8L2RlZnM+CjxjaXJjbGUgZmlsbD0iI2Q2ZmI4MyIgY3g9IjMzOSIgY3k9IjExNyIgcj0iOTciLz4KPHBhdGggZmlsbD0iIzI4Nzc2OCIgZD0iTTQwIDE4N0wxNDMgNzRsMzkgMzMgMzEtMjIgODcgNjMgNTgtNzAgMjggMjggMzQtMzkgMTE5IDEwMnY3MUg1MloiLz4KPHBhdGggZmlsbD0iIzFhNTM0ZCIgZD0iTTAgMjA4TDExOCAxMTZsMTEyIDkwIDEzMS02MiAyOSAxMyA1My01NyA3NyA1NXY4NUgwWiIvPgo8cGF0aCBmaWxsPSJ1cmwoI2RvdHMpIiBkPSJNMjYgMTk3TDE0MyA3NGw3MiAxMDUgMjI1LTcyIDEwOSA1OHY2NEgwWiIvPgo8cGF0aCBkPSJNMzIgMTg3cTk4LTM3IDIyNiAwdDI2NC0yNHY3N0gwWiIgZmlsbD0iIzEwM2MzNyIvPgo8ZyBmaWxsPSIjZmVmOWRmIj48cGF0aCBkPSJNNzkgNTRxMyAxOCAxNyAxOC0xNCAwLTE3IDE4LTItMTgtMTctMTggMTUgMCAxNy0xOE00NDQgMjdxMiAxMiAxMiAxMi0xMCAwLTEyIDEyLTItMTItMTItMTIgMTAgMCAxMi0xMk00MDcgMTM3cTIgMTUgMTUgMTUtMTMgMC0xNSAxNS0yLTE1LTE1LTE1IDEzIDAgMTUtMTUiLz48Y2lyY2xlIGN4PSIxMTMiIGN5PSIzMSIgcj0iMyIvPjxjaXJjbGUgY3g9IjQ3MCIgY3k9Ijg3IiByPSIzIi8+PC9nPgo8ZWxsaXBzZSBjeD0iMjU1IiBjeT0iMjE5IiByeD0iMTUwIiByeT0iMTEiIGZpbGw9IiMwODI5MjUiLz4KPGcgc3Ryb2tlPSIjMDgyOTI1IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cmVjdCB4PSIyMTUiIHk9IjE5NiIgd2lkdGg9IjgyIiBoZWlnaHQ9IjIyIiByeD0iNyIgZmlsbD0iI2ZkZjNkMSIvPgo8cGF0aCBkPSJNMTQwIDEzN1ExNTUgMjEyIDI1NiAyMTRRMzU1IDIxMyAzNzIgMTM3WiIgZmlsbD0iI2ZmZjRkNCIvPgo8ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMTM2IiByeD0iMTE2IiByeT0iMzUiIGZpbGw9IiNmZmY2ZDUiLz4KPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjE0MCIgcng9IjEwNCIgcnk9IjI1IiBmaWxsPSIjZWM2MjM4Ii8+CjxnIGNsaXAtcGF0aD0idXJsKCNiKSI+PHBhdGggc3Ryb2tlPSIjMTU3NTViIiBzdHJva2Utd2lkdGg9IjEwIiBmaWxsPSJub25lIiBkPSJNMTI0IDE0NFEyNTYgMjIwIDM5MCAxNDQiLz48cGF0aCBzdHJva2U9IiNmODc1NDAiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIgZD0iTTEyNSAxNThRMjU2IDIzMCAzOTAgMTU4Ii8+PC9nPgo8ZyBmaWxsPSIjN2VjNTYxIj48cGF0aCBkPSJNMjA0IDEzOXEtMzktMy0zOC00MSAzMCAyIDM4IDQxWiIvPjxwYXRoIGQ9Ik0yMDAgMTM2cS05LTQzIDIzLTUyIDExIDMxLTIzIDUyWiIvPjwvZz4KPGVsbGlwc2UgdHJhbnNmb3JtPSJyb3RhdGUoMjMgMzE2IDEyOSkiIGN4PSIzMTYiIGN5PSIxMjkiIHJ4PSIzMCIgcnk9IjIxIiBmaWxsPSIjZmZmOGRjIi8+PGNpcmNsZSBjeD0iMzE2IiBjeT0iMTI5IiByPSIxMiIgc3Ryb2tlPSJub25lIiBmaWxsPSIjZmZhNzJmIi8+CjxwYXRoIGQ9Ik0yMDggNTVMNDE2IDdsMyA4LTIxMCA0NFpNMjEwIDY1bDIxMy0zNyAyIDgtMjE0IDMzWiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSIjZmQ4OTU0Ii8+CjwvZz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPHBhdGggZD0iTTIyNSAxMzljMjgtNDItMjMtODMgMTMtODhzLTEgNjQgMjIgODltLTIwIDNjMjQtNDktMTctOTAgMTQtOTZzMSA1NCAyNSA5MW0tODAtMXE0NSAyMyA5MSAxbS0xMDUgNXEzNyAyNiAxMzIgNiIgc3Ryb2tlPSIjZmZjYzY4IiBzdHJva2Utd2lkdGg9IjgiLz4KPHBhdGggZD0iTTE4NyA3MXEtMTQtMTAtNC0yMnQtMi0xOW0tMjAgNTNxLTE2LTktNi0xOSIgc3Ryb2tlPSIjZmZmY2U4IiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTTI5NCAxNDhsNy02bS05NSA2IDktM205OCAxMSA2LTdtLTk2IDcgNy0zIiBzdHJva2U9IiMxMTYzNGIiIHN0cm9rZS13aWR0aD0iNSIvPgo8L2c+PC9zdmc+Cg==" alt=""></section>
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style></head><body><form id="unlock"><section class="jacket"><span class="eyebrow">WONJU &nbsp; / &nbsp; FOOD GUIDE</span><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NjAgMzgwIiBmaWxsPSIjZmZmOGRlIj4KPGRlZnM+CiA8cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjciIGhlaWdodD0iNyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEuMiIgZmlsbD0iIzE2Mjc1NCIvPjwvcGF0dGVybj4KIDxwYXRoIGlkPSJzdGFyIiBkPSJNMC0xOVEyLTIgMTUgMFEyIDIgMCAxOVEtMiAyLTE1IDBRLTItMiAwLTE5Ii8+CiA8cGF0aCBpZD0ibG9vcCIgZD0iTTAgMHEtNiAyMiAyIDM5dDAgNDB0MSA0NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTYyNzU0IiBzdHJva2Utd2lkdGg9IjMiLz4KIDxwYXRoIGlkPSJvbmlvbiIgZD0iTS0xMyAwYTEzIDggMCAxIDAgMjYgMGExMyA4IDAgMSAwLTI2IDBtNyAwYTYgMyAwIDEgMCAxMiAwYTYgMyAwIDEgMC0xMiAwIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiNhOGQ3N2MiIHN0cm9rZT0iIzE2Mjc1NCIgc3Ryb2tlLXdpZHRoPSIyIi8+CjwvZGVmcz4KPGNpcmNsZSBjeD0iMjczIiBjeT0iMTkxIiByPSIxNTQiIGZpbGw9IiNmZjcwNDMiLz4KPHBhdGggZD0iTTk3IDE4MFExNDAgMTE4IDE4OSAxMjhUMjc5IDkwVDQwMCAxMDhWMjIySDk3IiBmaWxsPSJ1cmwoI2RvdHMpIiBvcGFjaXR5PSIuNDIiLz4KPGcgZmlsbD0iI2ZmZGY3MyI+PHVzZSBocmVmPSIjc3RhciIgeD0iNzkiIHk9IjEyOSIvPjx1c2UgaHJlZj0iI3N0YXIiIHg9IjQ2OSIgeT0iMTk2Ii8+PHVzZSBocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDI4IDI3OCkgc2NhbGUoLjYpIi8+PHVzZSBocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUxIDUzKSBzY2FsZSguNjUpIi8+PC9nPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY4ZGUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI0Ij48cGF0aCBkPSJNMTA2IDIzNWwtMzIgNm0zMSAxMS0xOCA5TTQyNSAxNDlsMzEtMTdtLTIxIDMwIDMzLTciLz48cGF0aCBkPSJNMTgyIDE1NGMtNDUtMzIgMzItNDMgMC03NG0yNyA1N2MtMjMtMTUgMjgtMzAgNi01N20xMzQgNjljMzUtMTUtMTctMzIgNi00OSIgc3Ryb2tlLXdpZHRoPSI4Ii8+PC9nPgo8ZWxsaXBzZSBjeD0iMjcwIiBjeT0iMzM2IiByeD0iMTc3IiByeT0iMTQiIGZpbGw9IiMxNDI3NzIiLz4KPGcgc3Ryb2tlPSIjMTYyNzU0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCBkPSJNMjA1IDI5Nmw4IDMxcTUzIDIxIDExMiAwbDgtMzEiLz4KPHBhdGggZD0iTTEzOSAxOTVxOSAxMjcgMTMwIDEyNnQxMzAtMTI2Ii8+CjxwYXRoIGQ9Ik0xNDkgMjM5cTExNiA1NiAyNDAgMGwtMTIgMjRxLTExMSA0OC0yMTcgMFoiIGZpbGw9IiMyNTUxY2QiLz4KPHBhdGggZD0iTTE2MiAyNjhxMzYgNTQgMTA2IDUxLTQ3LTE1LTU5LTM1IiBmaWxsPSJ1cmwoI2RvdHMpIiBzdHJva2U9Im5vbmUiLz4KPGVsbGlwc2UgY3g9IjI2OSIgY3k9IjE5NyIgcng9IjEzMiIgcnk9IjQ3Ii8+CjxlbGxpcHNlIGN4PSIyNjkiIGN5PSIyMDEiIHJ4PSIxMjAiIHJ5PSIzNSIgZmlsbD0iI2VmNjUzMSIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxnIGZpbGw9IiMxNjM3NTAiPjxwYXRoIGQ9Ik0xOTUgMjAwbC00My02MCA0Mi0xMiAyOSA2MloiLz48cGF0aCBkPSJNMjA1IDE4M2wxLTU3IDM5IDEwLTIgNThaIi8+PC9nPgo8cGF0aCBkPSJNMjI4IDIwMXEyNC0xOSAxMS02MXQwLTczbDY0LTlxLTExIDI0IDMgNjN0LTYgNzJxLTE3IDMxLTcyIDgiIGZpbGw9IiNmZmRmNzMiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQ4IDY4KSI+PHVzZSBocmVmPSIjbG9vcCIvPjx1c2UgaHJlZj0iI2xvb3AiIHg9IjkiIHk9Ii0yIi8+PHVzZSBocmVmPSIjbG9vcCIgeD0iMTgiIHk9Ii0zIi8+PHVzZSBocmVmPSIjbG9vcCIgeD0iMjciIHk9Ii00Ii8+PHVzZSBocmVmPSIjbG9vcCIgeD0iMzYiIHk9Ii02Ii8+PHVzZSBocmVmPSIjbG9vcCIgeD0iNDUiIHk9Ii03Ii8+PC9nPgo8cGF0aCBkPSJNMjI0IDY3TDQ5MCAxN2wyIDExLTI2NiA0NVptMyAxNUw1MTAgNTZsMSAxMS0yODQgMjFaIiBmaWxsPSIjZmZlMmE2IiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTI0MyA5MHEtMy0yOSA2LTI5bTcgMjVxLTItMjcgNi0yN202IDI3cS0yLTI5IDYtMjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZGY3MyIgc3Ryb2tlLXdpZHRoPSI2Ii8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjA5IDIwNHEyMy0yNCA1NC03dDYwLTZtLTEwOSAyMnEyMy0yNCA1NC03dDYwLTZtLTkzIDEwcTMwIDMwIDg4IDMiIHN0cm9rZT0iI2ZmZGY3MyIvPjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzM1IDE4NSkgcm90YXRlKDIyKSI+PGVsbGlwc2Ugcng9IjQxIiByeT0iMjkiLz48ZWxsaXBzZSByeD0iMjEiIHJ5PSIxNyIgZmlsbD0iI2ZmYjcyZSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTS0xMi00cTMtNiAxMC02IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZT0iI2ZmZjhkZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPgo8dXNlIGhyZWY9IiNvbmlvbiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTg3IDE4OSkgcm90YXRlKDI0KSIvPjx1c2UgaHJlZj0iI29uaW9uIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTAgMTgxKSByb3RhdGUoLTE4KSIvPjx1c2UgaHJlZj0iI29uaW9uIiB4PSIyMDUiIHk9IjIwOSIvPjx1c2UgaHJlZj0iI29uaW9uIiB4PSIyOTQiIHk9IjIyMCIvPgo8cGF0aCBkPSJNMjM2IDI2MXE3IDM1IDMyIDM1dDMyLTM1WiIgZmlsbD0iI2ZmNjk0MCIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxwYXRoIGQ9Ik0yNDkgMjczaDM4IiBzdHJva2U9IiNmZmY4ZGUiIHN0cm9rZS13aWR0aD0iNCIvPgo8L2c+PC9zdmc+Cg=="><span class="edition">원주 식당 가이드 <i></i> PRIVATE EDITION</span></section><section class="key"><strong class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ff6137" d="M2 14h36Q36 29 20 39 4 29 2 14"/><path d="M13 21h14M15 9q-3-3 0-6m7 6q-3-3 0-6" stroke-width="3.5" stroke-linecap="round" stroke="#1b367e"/><path d="M12 21h16" stroke="#fff8e8" stroke-width="3"/></svg>법카로드</strong><h1>오늘은 어디서 <br>먹을까요<span>?</span></h1><p>개인 가이드를 열려면 비밀번호를 입력하세요.</p><label for="passphrase">비밀번호</label><input type="password" id="passphrase" required autocomplete="current-password" aria-label="비밀번호" placeholder="비밀번호 입력"><button>가이드 열기　→</button><p id="message" role="status"></p></section></form><div id="site" hidden>
+<header><div class="bar"><a class="logo" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ff6137" d="M2 14h36Q36 29 20 39 4 29 2 14"/><path d="M13 21h14M15 9q-3-3 0-6m7 6q-3-3 0-6" stroke-width="3.5" stroke-linecap="round" stroke="#1b367e"/><path d="M12 21h16" stroke="#fff8e8" stroke-width="3"/></svg>법카로드</a><nav><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 .01 0M15 15l6 6"/></svg>탐색</a><a id="ranking-tab" hidden href="#ranking"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10h5v10M9 20V4h6v16M15 20v-7h5v7H4"/></svg>랭킹</a><a href="#map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-2 6 3 7-2v15l-7 2-6-3-7 2ZM9 3v15M15 6v15"/></svg>지도</a><a id="saved-tab" hidden href="#saved"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>저장</a><a href="#about"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .01 0M12 11v5M12 8h.01"/></svg>안내</a></nav><button id="lock">잠금</button></div></header>
+<main><section id="intro"><div><small class="eyebrow">WONJU &nbsp; / &nbsp; FOOD GUIDE</small><h1>원주, 오늘은 어디서?</h1><p id="summary">공공기관 결제 기록으로 비교하는 한 끼</p><a class="go" href="#ranking" hidden>랭킹 보기　↗</a></div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NjAgMzgwIiBmaWxsPSIjZmZmOGRlIj4KPGRlZnM+CiA8cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjciIGhlaWdodD0iNyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEuMiIgZmlsbD0iIzE2Mjc1NCIvPjwvcGF0dGVybj4KIDxwYXRoIGlkPSJzdGFyIiBkPSJNMC0xOVEyLTIgMTUgMFEyIDIgMCAxOVEtMiAyLTE1IDBRLTItMiAwLTE5Ii8+CiA8cGF0aCBpZD0ibG9vcCIgZD0iTTAgMHEtNiAyMiAyIDM5dDAgNDB0MSA0NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTYyNzU0IiBzdHJva2Utd2lkdGg9IjMiLz4KIDxwYXRoIGlkPSJvbmlvbiIgZD0iTS0xMyAwYTEzIDggMCAxIDAgMjYgMGExMyA4IDAgMSAwLTI2IDBtNyAwYTYgMyAwIDEgMCAxMiAwYTYgMyAwIDEgMC0xMiAwIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiNhOGQ3N2MiIHN0cm9rZT0iIzE2Mjc1NCIgc3Ryb2tlLXdpZHRoPSIyIi8+CjwvZGVmcz4KPGNpcmNsZSBjeD0iMjczIiBjeT0iMTkxIiByPSIxNTQiIGZpbGw9IiNmZjcwNDMiLz4KPHBhdGggZD0iTTk3IDE4MFExNDAgMTE4IDE4OSAxMjhUMjc5IDkwVDQwMCAxMDhWMjIySDk3IiBmaWxsPSJ1cmwoI2RvdHMpIiBvcGFjaXR5PSIuNDIiLz4KPGcgZmlsbD0iI2ZmZGY3MyI+PHVzZSBocmVmPSIjc3RhciIgeD0iNzkiIHk9IjEyOSIvPjx1c2UgaHJlZj0iI3N0YXIiIHg9IjQ2OSIgeT0iMTk2Ii8+PHVzZSBocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDI4IDI3OCkgc2NhbGUoLjYpIi8+PHVzZSBocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUxIDUzKSBzY2FsZSguNjUpIi8+PC9nPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY4ZGUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI0Ij48cGF0aCBkPSJNMTA2IDIzNWwtMzIgNm0zMSAxMS0xOCA5TTQyNSAxNDlsMzEtMTdtLTIxIDMwIDMzLTciLz48cGF0aCBkPSJNMTgyIDE1NGMtNDUtMzIgMzItNDMgMC03NG0yNyA1N2MtMjMtMTUgMjgtMzAgNi01N20xMzQgNjljMzUtMTUtMTctMzIgNi00OSIgc3Ryb2tlLXdpZHRoPSI4Ii8+PC9nPgo8ZWxsaXBzZSBjeD0iMjcwIiBjeT0iMzM2IiByeD0iMTc3IiByeT0iMTQiIGZpbGw9IiMxNDI3NzIiLz4KPGcgc3Ryb2tlPSIjMTYyNzU0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCBkPSJNMjA1IDI5Nmw4IDMxcTUzIDIxIDExMiAwbDgtMzEiLz4KPHBhdGggZD0iTTEzOSAxOTVxOSAxMjcgMTMwIDEyNnQxMzAtMTI2Ii8+CjxwYXRoIGQ9Ik0xNDkgMjM5cTExNiA1NiAyNDAgMGwtMTIgMjRxLTExMSA0OC0yMTcgMFoiIGZpbGw9IiMyNTUxY2QiLz4KPHBhdGggZD0iTTE2MiAyNjhxMzYgNTQgMTA2IDUxLTQ3LTE1LTU5LTM1IiBmaWxsPSJ1cmwoI2RvdHMpIiBzdHJva2U9Im5vbmUiLz4KPGVsbGlwc2UgY3g9IjI2OSIgY3k9IjE5NyIgcng9IjEzMiIgcnk9IjQ3Ii8+CjxlbGxpcHNlIGN4PSIyNjkiIGN5PSIyMDEiIHJ4PSIxMjAiIHJ5PSIzNSIgZmlsbD0iI2VmNjUzMSIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxnIGZpbGw9IiMxNjM3NTAiPjxwYXRoIGQ9Ik0xOTUgMjAwbC00My02MCA0Mi0xMiAyOSA2MloiLz48cGF0aCBkPSJNMjA1IDE4M2wxLTU3IDM5IDEwLTIgNThaIi8+PC9nPgo8cGF0aCBkPSJNMjI4IDIwMXEyNC0xOSAxMS02MXQwLTczbDY0LTlxLTExIDI0IDMgNjN0LTYgNzJxLTE3IDMxLTcyIDgiIGZpbGw9IiNmZmRmNzMiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQ4IDY4KSI+PHVzZSBocmVmPSIjbG9vcCIvPjx1c2UgaHJlZj0iI2xvb3AiIHg9IjkiIHk9Ii0yIi8+PHVzZSBocmVmPSIjbG9vcCIgeD0iMTgiIHk9Ii0zIi8+PHVzZSBocmVmPSIjbG9vcCIgeD0iMjciIHk9Ii00Ii8+PHVzZSBocmVmPSIjbG9vcCIgeD0iMzYiIHk9Ii02Ii8+PHVzZSBocmVmPSIjbG9vcCIgeD0iNDUiIHk9Ii03Ii8+PC9nPgo8cGF0aCBkPSJNMjI0IDY3TDQ5MCAxN2wyIDExLTI2NiA0NVptMyAxNUw1MTAgNTZsMSAxMS0yODQgMjFaIiBmaWxsPSIjZmZlMmE2IiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTI0MyA5MHEtMy0yOSA2LTI5bTcgMjVxLTItMjcgNi0yN202IDI3cS0yLTI5IDYtMjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZGY3MyIgc3Ryb2tlLXdpZHRoPSI2Ii8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjA5IDIwNHEyMy0yNCA1NC03dDYwLTZtLTEwOSAyMnEyMy0yNCA1NC03dDYwLTZtLTkzIDEwcTMwIDMwIDg4IDMiIHN0cm9rZT0iI2ZmZGY3MyIvPjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzM1IDE4NSkgcm90YXRlKDIyKSI+PGVsbGlwc2Ugcng9IjQxIiByeT0iMjkiLz48ZWxsaXBzZSByeD0iMjEiIHJ5PSIxNyIgZmlsbD0iI2ZmYjcyZSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTS0xMi00cTMtNiAxMC02IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZT0iI2ZmZjhkZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPgo8dXNlIGhyZWY9IiNvbmlvbiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTg3IDE4OSkgcm90YXRlKDI0KSIvPjx1c2UgaHJlZj0iI29uaW9uIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTAgMTgxKSByb3RhdGUoLTE4KSIvPjx1c2UgaHJlZj0iI29uaW9uIiB4PSIyMDUiIHk9IjIwOSIvPjx1c2UgaHJlZj0iI29uaW9uIiB4PSIyOTQiIHk9IjIyMCIvPgo8cGF0aCBkPSJNMjM2IDI2MXE3IDM1IDMyIDM1dDMyLTM1WiIgZmlsbD0iI2ZmNjk0MCIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxwYXRoIGQ9Ik0yNDkgMjczaDM4IiBzdHJva2U9IiNmZmY4ZGUiIHN0cm9rZS13aWR0aD0iNCIvPgo8L2c+PC9zdmc+Cg==" alt=""></section>
 <section id="explore">
 <p id="ranking-note" hidden>지도 확인 90일 이내 · 결제일 55% · 이용 월수 25% · 최근성 20% · 같은 기관의 하루 결제는 한 번으로 집계합니다.</p>
 <div id="tiers" hidden><button data-tier="all">전체</button><button data-tier="steady">꾸준한 이용</button><button data-tier="repeat">2일 이상</button><button data-tier="matched">지도 확인</button><button id="extra" aria-expanded="false">더보기</button><button data-tier="multi">여러 출처</button><button data-tier="rank">S·A만</button><button data-tier="B">B 추정</button><button data-tier="C">C 미검증</button><button data-tier="priority">상위 100 미확인</button><button data-tier="hint">과거 장소 ID</button><button data-tier="closed">폐업 이력</button></div>
-<div class="search"><select id="region" aria-label="지역"></select><input type="search" id="query" placeholder="상호·도로명 검색" aria-label="식당 이름"><button id="filter" aria-expanded="false">필터</button></div>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><select id="region" aria-label="지역"></select><input type="search" id="query" placeholder="상호·도로명 검색" aria-label="식당 이름"><button id="filter" aria-expanded="false">필터</button></div>
 <div id="filters" hidden><label>음식 종류<select id="category"></select></label><label>이용 기관<select id="org"></select></label><label>방문 횟수<select id="visits"><option value="0">전체</option><option value="3">3회 이상</option><option value="5">5회 이상</option><option value="10">10회 이상</option></select></label><label>최근 이용<select id="recent"><option value="0">전체</option><option value="30">30일 이내</option><option value="180">6개월 이내</option><option value="365">1년 이내</option></select></label><label>1인당 중앙값<select id="price"><option value="0">전체</option><option value="15000">1만 5천 원 이하</option><option value="30000">3만 원 이하</option><option value="50000">5만 원 이하</option></select></label><label id="billLabel" hidden>건당 결제 중앙값<select id="bill"><option value="0">전체</option><option value="50000">5만 원 이하</option><option value="100000">10만 원 이하</option><option value="200000">20만 원 이하</option></select></label><button id="reset">초기화</button></div>
 <div class="row"><h2 id="count"></h2><select aria-label="정렬" id="sort"><option value="score">추천순</option><option value="visits">방문 많은 순</option><option value="recent_date">최근 이용순</option></select></div>
 <div id="layout"><div id="map" hidden></div><div id="cards"></div></div></section>
@@ -370,7 +393,7 @@ class Plot {
                     const img = new Image();
                     img.alt = '';
                     img.referrerPolicy = 'origin';
-                    img.onerror = fallback;
+                    img.onerror = () => { img.hidden = true; fallback(); };
                     img.style.left = i * 256 - x0 + 'px';
                     img.style.top = j * 256 - y0 + 'px';
                     img.src = 'https://tile.openstreetmap.org/' + this.zoom + '/' + i + '/' + j + '.png';
@@ -723,8 +746,15 @@ function render(more = false) {
     el('page').hidden = listing;
     el('map').hidden = !map;
     el('layout').classList.toggle('split', map);
+    document.body.dataset.view = route.split('/')[0];
+    document.querySelectorAll('nav a').forEach(a => {
+        if (a.classList.contains('active'))
+            a.setAttribute('aria-current', 'page');
+        else
+            a.removeAttribute('aria-current');
+    });
     if (!listing) {
-        let html = '<a href="#home">← 식당 찾기</a>';
+        let html = '<a class="back" href="#home">← 식당 찾기</a>';
         if (route === 'about' && personal)
             html += '<h1>개인용 이용 기록</h1><p>S는 결제 지점과 현재 영업 확인, A는 원문과 상권 연결이 유력한 식당입니다. B는 추정치이며 그중 상호·주소·검증 이력이 맞는 경우에만 랭킹에 포함합니다. C는 동명 그룹 통계입니다. 기관별 같은 날의 여러 결제는 1일로 셉니다. 기관별 일수 합계는 실제 방문 횟수와 다를 수 있습니다. 랭킹은 최근 90일 내 카카오 장소와 대조하거나 직접 확인한 지점만 포함합니다. 원주시청 자료에서 상호·주소가 일치하고 기존 매칭이 검증된 기록을 포함합니다. 여러 출처가 같은 결제를 제공해도 중복 가산하지 않습니다. 국민건강보험공단 동명 후보는 지점 근거가 부족해 제외합니다. 종합 점수는 결제일 55%, 이용 월수 25%, 최근성 20%입니다. 최근성은 자료 기준일에서 180일마다 절반으로 줄어듭니다. 꾸준한 이용은 서로 다른 3개월 이상 결제했고 최근 180일에도 기록이 있는 경우입니다. 영업 확인은 90일 뒤 만료됩니다.</p><h2>자료 이용 범위</h2><p>기존 개인 보관본만 조회합니다. 별도 허가를 확인하지 않은 자료는 검토 대상으로 표시합니다. 원문·개인정보·통계의 외부 공유 및 재배포를 금지합니다. 인원 미검증 자료는 인당 가격을 계산하지 않습니다.</p>';
         else if (route === 'about')
@@ -787,7 +817,7 @@ function render(more = false) {
         const tag = personal ? (x.matched ? x.mapProof?.automatic ? '카카오 일치' : '지도 확인' : '지도 미확인') + ' · ' + esc(x.grade) + ' ' + label(x) : '추천 ' + x.score.toFixed(1);
         const description = personal && x.frequency_eligible ? x.active_months + '개월 이용' : personal ? '랭킹 제외' : '';
         return (split ? '<h3 class="group">추가 확인이 필요한 후보 · 순위 제외</h3>' : '') +
-            '<a class="card" data-id="' + esc(x.restaurant_uid) + '" href="#place/' + encodeURIComponent(x.restaurant_uid) + '">' +
+            '<a class="card" data-match="' + (x.matched ? 'yes' : 'no') + '" data-id="' + esc(x.restaurant_uid) + '" href="#place/' + encodeURIComponent(x.restaurant_uid) + '">' +
             '<div class="row"><small>' + badge(x, i) + (saved.has(x.restaurant_uid) ? '★ ' : '') + esc(x.category) + '</small><b>' + tag + '</b></div>' +
             '<h3>' + esc(x.restaurant_name) + ' <span>↗</span></h3><p>' + loc(x) + '</p>' +
             (personal ? '<div class="dayline"><span>' + evidence(x) + ' 결제일</span><strong>' + x.visits + '<em> 일</em></strong></div>' +
@@ -854,6 +884,7 @@ async function load() {
             .sort((a, b) => b.visits - a.visits || b.recent_date.localeCompare(a.recent_date) || a.restaurant_name.localeCompare(b.restaurant_name, 'ko'))
             .slice(0, 100).map(x => x.restaurant_uid));
         el('ranking-tab').hidden = false;
+        document.querySelector('.go').hidden = false;
         el('saved-tab').hidden = false;
         el('visits').parentNode.firstChild.textContent = '기관별 결제일 합계';
         el('visits').querySelectorAll('option').forEach(o => o.textContent = o.textContent?.replace('회', '일') || '');
